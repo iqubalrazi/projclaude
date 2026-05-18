@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX HFT — High-Frequency Trading Infrastructure</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020508;
+    --surface: #07111a;
+    --surface2: #0c1e2d;
+    --accent: #00e5ff;
+    --accent2: #ff3d57;
+    --accent3: #39ff6a;
+    --text: #c8d8e8;
+    --muted: #4a6378;
+    --border: rgba(0,229,255,0.12);
+    --glow: 0 0 20px rgba(0,229,255,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(2,5,8,0.85);
+    backdrop-filter: blur(16px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-shadow: var(--glow);
+  }
+
+  .logo span { color: var(--accent2); }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.55rem 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--glow);
+  }
+
+  /* ---- TICKER ---- */
+  .ticker-bar {
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    z-index: 99;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    height: 32px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 3rem;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .tick-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .tick-sym { color: var(--text); font-weight: 700; }
+  .tick-price { color: var(--muted); }
+  .tick-up { color: var(--accent3); }
+  .tick-dn { color: var(--accent2); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 12rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .hl { color: var(--accent); }
+  h1 .hl2 { color: var(--accent2); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 30px rgba(0,229,255,0.5);
+  }
+
+  .btn-ghost {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--text);
+    color: #fff;
+  }
+
+  /* ---- HERO CHART ---- */
+  .hero-chart-wrap {
+    position: relative;
+    z-index: 1;
+    padding-left: 3rem;
+  }
+
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 30px; right: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .chart-symbol {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .chart-price-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .chart-change { 
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent3);
+  }
+
+  .chart-latency {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  canvas#heroChart { width: 100%; height: 180px; display: block; }
+
+  .order-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 1rem;
+    background: var(--border);
+  }
+
+  .ob-side {
+    background: var(--surface);
+    padding: 0.6rem;
+  }
+
+  .ob-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .ob-bids .ob-label { color: var(--accent3); }
+  .ob-asks .ob-label { color: var(--accent2); }
+
+  .ob-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    padding: 1px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ob-bar {
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    opacity: 0.12;
+  }
+
+  .ob-bids .ob-bar { background: var(--accent3); }
+  .ob-asks .ob-bar { background: var(--accent2); }
+
+  /* ---- STATS ---- */
+  .stats-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: var(--border);
+  }
+
+  .stat-cell {
+    background: var(--surface);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ---- FEATURES ---- */
+  .features { background: var(--bg); }
+
+  .features-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .feat-card {
+    background: var(--surface);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .feat-card:hover { background: var(--surface2); }
+
+  .feat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .feat-card:hover::after { transform: scaleX(1); }
+
+  .feat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(0,229,255,0.08);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .feat-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-size: 1.2rem;
+  }
+
+  .feat-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  .feat-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ---- HOW IT WORKS ---- */
+  .how { background: var(--surface); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pipe-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    cursor: default;
+    transition: padding-left 0.2s;
+  }
+
+  .pipe-step:hover { padding-left: 0.5rem; }
+
+  .pipe-step:last-child { border-bottom: none; }
+
+  .pipe-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--border);
+    line-height: 1;
+    min-width: 2.5rem;
+    transition: color 0.2s;
+  }
+
+  .pipe-step:hover .pipe-num { color: var(--accent); }
+
+  .pipe-step-content { }
+
+  .pipe-step-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .pipe-step-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .latency-vis {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .lat-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .lat-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .lat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .lat-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lat-bar-fill {
+    height: 100%;
+    transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .lat-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text);
+    width: 60px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 1.5s ease-in-out infinite;
+    display: inline-block;
+    margin-right: 0.4rem;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ---- TECH ---- */
+  .tech { background: var(--bg); }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+
+  .tech-card {
+    background: var(--surface);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .tech-card:hover { background: var(--surface2); }
+
+  .tech-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tech-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---- PRICING ---- */
+  .pricing { background: var(--surface); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+
+  .price-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .price-card.featured {
+    background: var(--surface2);
+  }
+
+  .price-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.2rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  .price-tier {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .price-features li {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text);
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .price-features li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .btn-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: 100%;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .btn-price:hover { border-color: var(--accent); color: var(--accent); }
+
+  .price-card.featured .btn-price {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .price-card.featured .btn-price:hover {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 0 30px rgba(0,229,255,0.4);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .delay-4 { animation-delay: 0.55s; opacity: 0; }
+
+  /* ---- LIVE COUNTER ---- */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent3);
+    border: 1px solid rgba(57,255,106,0.2);
+    padding: 0.25rem 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">APEX<span>HFT</span></div>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#tech">Technology</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <button class="nav-cta">Get Access</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag fade-up">Next-Gen Trading Infrastructure</div>
+    <h1 class="fade-up delay-1">TRADE<br>AT THE<br><span class="hl">SPEED</span><br>OF <span class="hl2">LIGHT</span></h1>
+    <p class="hero-desc fade-up delay-2">Sub-microsecond execution latency. Co-located infrastructure across 12 global exchanges. Built for quantitative hedge funds and proprietary trading desks.</p>
+    <div class="hero-btns fade-up delay-3">
+      <button class="btn-primary">Start Free Trial</button>
+      <button class="btn-ghost">View Architecture →</button>
+    </div>
+    <div class="live-badge fade-up delay-4">
+      <span class="pulse-dot"></span>
+      <span id="live-trades">0</span> trades executed today
+    </div>
+  </div>
+
+  <div class="hero-chart-wrap fade-up delay-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-symbol">ES1! / S&P 500 FUTURES</div>
+          <div class="chart-price-big" id="esPrice">5,427.50</div>
+          <div class="chart-change">▲ +1.23% today</div>
+        </div>
+        <div style="text-align:right">
+          <div class="chart-latency">LATENCY</div>
+          <div class="chart-price-big" style="font-size:1.8rem; color:var(--accent3)" id="latency">847<span style="font-size:1rem">ns</span></div>
+          <div class="chart-latency">avg execution</div>
+        </div>
+      </div>
+      <canvas id="heroChart"></canvas>
+      <div class="order-book">
+        <div class="ob-side ob-bids">
+          <div class="ob-label">Bid</div>
+          <div id="bids"></div>
+        </div>
+        <div class="ob-side ob-asks">
+          <div class="ob-label">Ask</div>
+          <div id="asks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <span class="stat-num">847<span class="stat-unit">ns</span></span>
+    <span class="stat-label">Average Execution Latency</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">2.4<span class="stat-unit">M</span></span>
+    <span class="stat-label">Orders Per Second</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">99.99<span class="stat-unit">%</span></span>
+    <span class="stat-label">Uptime SLA</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">12</span>
+    <span class="stat-label">Global Exchange Co-locations</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header">
+    <div>
+      <div class="section-tag">Core Capabilities</div>
+      <h2>BUILT FOR<br>EXTREME SPEED</h2>
+    </div>
+    <p class="section-desc">Every microsecond is engineered. Every component is optimized for maximum throughput and minimum latency.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-num">01</div>
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">KERNEL BYPASS NETWORKING</div>
+      <p class="feat-desc">DPDK and RDMA-based networking eliminates OS overhead, achieving sub-microsecond packet processing directly in userspace.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">02</div>
+      <div class="feat-icon">⚙</div>
+      <div class="feat-title">FPGA ACCELERATION</div>
+      <p class="feat-desc">Custom FPGA logic for market data parsing and order routing. Hardware-level decisions in under 100 nanoseconds.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">03</div>
+      <div class="feat-icon">◈</div>
+      <div class="feat-title">CO-LOCATION SERVICES</div>
+      <p class="feat-desc">Physical proximity to exchange matching engines at NYSE, NASDAQ, CME, LSE, and 8 more global venues.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">04</div>
+      <div class="feat-icon">∿</div>
+      <div class="feat-title">MARKET DATA FEED</div>
+      <p class="feat-desc">Direct feeds from all major exchanges. Normalized order book data with microsecond-timestamped ticks.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">05</div>
+      <div class="feat-icon">◎</div>
+      <div class="feat-title">SMART ORDER ROUTING</div>
+      <p class="feat-desc">Intelligent SOR engine evaluates price, liquidity, and venue latency in real-time to optimize fill rates.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">06</div>
+      <div class="feat-icon">▦</div>
+      <div class="feat-title">RISK ENGINE</div>
+      <p class="feat-desc">Pre-trade and post-trade risk checks at line rate. Configurable limits, kill switches, and real-time P&amp;L monitoring.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-tag">Execution Pipeline</div>
+  <h2>FROM SIGNAL TO<br>FILL IN NANOSECONDS</h2>
+  <div class="how-grid">
+    <div class="pipeline">
+      <div class="pipe-step">
+        <span class="pipe-num">01</span>
+        <div class="pipe-step-content">
+          <div class="pipe-step-title">MARKET DATA INGESTION</div>
+          <p class="pipe-step-desc">Raw exchange data arrives via direct fiber feeds. Our FPGA parses FIX/ITCH protocols at wire speed.</p>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">02</span>
+        <div class="pipe-step-content">
+          <div class="pipe-step-title">SIGNAL GENERATION</div>
+          <p class="pipe-step-desc">Your alpha model receives normalized order book updates. Strategy logic executes on NUMA-optimized cores.</p>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">03</span>
+        <div class="pipe-step-content">
+          <div class="pipe-step-title">PRE-TRADE RISK CHECK</div>
+          <p class="pipe-step-desc">Hardware risk gates validate position limits, buying power, and compliance rules in under 50ns.</p>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">04</span>
+        <div class="pipe-step-content">
+          <div class="pipe-step-title">ORDER TRANSMISSION</div>
+          <p class="pipe-step-desc">Orders bypass the kernel via DPDK, traverse the cross-connect, and hit the exchange matching engine.</p>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <span class="pipe-num">05</span>
+        <div class="pipe-step-content">
+          <div class="pipe-step-title">FILL &amp; CONFIRMATION</div>
+          <p class="pipe-step-desc">Execution reports update positions in real-time. P&amp;L calculated tick-by-tick with full audit trail.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="latency-vis">
+        <div class="lat-title">⚡ Latency Breakdown — Round Trip</div>
+        <div class="lat-bar-row">
+          <span class="lat-label">Data parse</span>
+          <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar1" style="width:0%; background:var(--accent)"></div></div>
+          <span class="lat-val">85 ns</span>
+        </div>
+        <div class="lat-bar-row">
+          <span class="lat-label">Strategy</span>
+          <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar2" style="width:0%; background:var(--accent)"></div></div>
+          <span class="lat-val">120 ns</span>
+        </div>
+        <div class="lat-bar-row">
+          <span class="lat-label">Risk check</span>
+          <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar3" style="width:0%; background:var(--accent3)"></div></div>
+          <span class="lat-val">45 ns</span>
+        </div>
+        <div class="lat-bar-row">
+          <span class="lat-label">Kernel bypass</span>
+          <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar4" style="width:0%; background:var(--accent3)"></div></div>
+          <span class="lat-val">210 ns</span>
+        </div>
+        <div class="lat-bar-row">
+          <span class="lat-label">Cross-connect</span>
+          <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar5" style="width:0%; background:var(--accent2)"></div></div>
+          <span class="lat-val">387 ns</span>
+        </div>
+        <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border)">
+          <div class="lat-bar-row" style="margin-bottom:0">
+            <span class="lat-label" style="color:var(--text); font-weight:700">TOTAL RTT</span>
+            <div class="lat-bar-bg"><div class="lat-bar-fill" id="bar6" style="width:0%; background:linear-gradient(90deg, var(--accent), var(--accent2))"></div></div>
+            <span class="lat-val" style="color:#fff; font-weight:700">847 ns</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1px; background:var(--bg); border:1px solid var(--border); border-top:none; padding:1.5rem;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border)">
+          <div style="background:var(--surface); padding:1rem; text-align:center">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--accent3)" id="fillRate">99.7</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.6rem; color:var(--muted)">FILL RATE %</div>
+          </div>
+          <div style="background:var(--surface); padding:1rem; text-align:center">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--accent2)" id="rejRate">0.003</div>
+            <div style="font-family:'Space Mono',monospace; font-size:0.6rem; color:var(--muted)">REJECTION RATE %</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech" id="tech">
+  <div class="section-tag">Technology Stack</div>
+  <h2>HARDWARE-GRADE<br>INFRASTRUCTURE</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-logo">FPGA</div>
+      <div class="tech-desc">Xilinx Alveo U200<br>Custom RTL logic<br>Sub-100ns latency</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">DPDK</div>
+      <div class="tech-desc">Kernel bypass I/O<br>Zero-copy packets<br>10GbE / 25GbE / 100GbE</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">RDMA</div>
+      <div class="tech-desc">Remote DMA transfers<br>InfiniBand HDR<br>Sub-1μs IPC</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">C++</div>
+      <div class="tech-desc">Lock-free data structs<br>Cache-line aligned<br>NUMA-aware threading</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">FIX</div>
+      <div class="tech-desc">FIX 4.2–5.0SP2<br>ITCH / OUCH / OFIX<br>Native binary protocols</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">COLOC</div>
+      <div class="tech-desc">NYSE / NASDAQ<br>CME / ICE / LSE<br>HKEX / TSE / SGX</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">RISK</div>
+      <div class="tech-desc">Pre-trade validation<br>Real-time Greeks<br>Circuit breakers</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-logo">OMS</div>
+      <div class="tech-desc">Full order lifecycle<br>Multi-strategy blotter<br>Reconciliation engine</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Access Tiers</div>
+  <h2>CHOOSE YOUR<br>EDGE</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">$2,500</div>
+      <div class="price-period">/ month</div>
+      <ul class="price-features">
+        <li>Up to 10,000 orders/sec</li>
+        <li>2 exchange co-locations</li>
+        <li>Direct market data feed</li>
+        <li>Basic risk engine</li>
+        <li>Email support</li>
+      </ul>
+      <button class="btn-price">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">Professional</div>
+      <div class="price-amount">$8,500</div>
+      <div class="price-period">/ month</div>
+      <ul class="price-features">
+        <li>Up to 500,000 orders/sec</li>
+        <li>6 exchange co-locations</li>
+        <li>Full-depth order book</li>
+        <li>FPGA acceleration</li>
+        <li>Smart order routing</li>
+        <li>24/7 dedicated support</li>
+      </ul>
+      <button class="btn-price">Start Trial</button>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Institutional</div>
+      <div class="price-amount">Custom</div>
+      <div class="price-period">enterprise pricing</div>
+      <ul class="price-features">
+        <li>Unlimited order throughput</li>
+        <li>All 12 co-locations</li>
+        <li>Custom FPGA firmware</li>
+        <li>Dedicated hardware</li>
+        <li>White-glove onboarding</li>
+        <li>On-site engineering team</li>
+      </ul>
+      <button class="btn-price">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">APEXHFT</div>
+  <ul class="footer-links">
+    <li><a href="#">Documentation</a></li>
+    <li><a href="#">API Reference</a></li>
+    <li><a href="#">Status</a></li>
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 ApexHFT Inc. All rights reserved. Trading involves risk.</div>
+</footer>
+
+<script>
+  /* ---- TICKER DATA ---- */
+  const tickers = [
+    { sym: 'ES1!', price: '5427.50', chg: '+0.82%', up: true },
+    { sym: 'NQ1!', price: '19834.25', chg: '+1.24%', up: true },
+    { sym: 'SPY', price: '541.33', chg: '+0.78%', up: true },
+    { sym: 'QQQ', price: '482.17', chg: '+1.19%', up: true },
+    { sym: 'BTC/USD', price: '67,420.00', chg: '-0.34%', up: false },
+    { sym: 'ETH/USD', price: '3,812.50', chg: '+2.11%', up: true },
+    { sym: 'AAPL', price: '218.45', chg: '+0.55%', up: true },
+    { sym: 'NVDA', price: '892.30', chg: '+3.42%', up: true },
+    { sym: 'MSFT', price: '421.60', chg: '-0.18%', up: false },
+    { sym: 'GLD', price: '219.80', chg: '+0.22%', up: true },
+    { sym: 'CL1!', price: '79.45', chg: '-1.03%', up: false },
+    { sym: 'EUR/USD', price: '1.0842', chg: '+0.09%', up: true },
+  ];
+
+  function buildTicker() {
+    const t = document.getElementById('ticker');
+    const items = [...tickers, ...tickers].map(tk => `
+      <span class="tick-item">
+        <span class="tick-sym">${tk.sym}</span>
+        <span class="tick-price">${tk.price}</span>
+        <span class="${tk.up ? 'tick-up' : 'tick-dn'}">${tk.chg}</span>
+      </span>
+    `).join('');
+    t.innerHTML = items;
+  }
+  buildTicker();
+
+  /* ---- LIVE TRADE COUNTER ---- */
+  let tradeCount = 4_827_334;
+  const liveEl = document.getElementById('live-trades');
+  function updateTrades() {
+    tradeCount += Math.floor(Math.random() * 2400 + 800);
+    liveEl.textContent = tradeCount.toLocaleString();
+  }
+  updateTrades();
+  setInterval(updateTrades, 100);
+
+  /* ---- HERO SPARKLINE ---- */
+  const canvas = document.getElementById('heroChart');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = canvas.parentElement.offsetWidth - 48;
+    canvas.height = 180;
+  }
+
+  let chartData = [];
+  let basePrice = 5427.50;
+  for (let i = 0; i < 120; i++) {
+    basePrice += (Math.random() - 0.49) * 3;
+    chartData.push(basePrice);
+  }
+
+  function drawChart() {
+    resizeCanvas();
+    const w = canvas.width, h = canvas.height;
+    const min = Math.min(...chartData) - 2;
+    const max = Math.max(...chartData) + 2;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // gradient fill
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, 'rgba(0,229,255,0.15)');
+    grad.addColorStop(1, 'rgba(0,229,255,0)');
+
+    ctx.beginPath();
+    chartData.forEach((v, i) => {
+      const x = (i / (chartData.length - 1)) * w;
+      const y = h - ((v - min) / (max - min)) * h;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // line
+    ctx.beginPath();
+    chartData.forEach((v, i) => {
+      const x = (i / (chartData.length - 1)) * w;
+      const y = h - ((v - min) / (max - min)) * h;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#00e5ff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // last dot
+    const lastX = w;
+    const lastY = h - ((chartData[chartData.length-1] - min) / (max - min)) * h;
+    ctx.beginPath();
+    ctx.arc(lastX - 2, lastY, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#00e5ff';
+    ctx.shadowColor = '#00e5ff';
+    ctx.shadowBlur = 10;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  function updateChart() {
+    basePrice += (Math.random() - 0.49) * 1.5;
+    chartData.push(basePrice);
+    chartData.shift();
+    document.getElementById('esPrice').textContent = basePrice.toFixed(2);
+    drawChart();
+  }
+
+  drawChart();
+  setInterval(updateChart, 300);
+
+  /* ---- ORDER BOOK ---- */
+  let midPrice = 5427.50;
+
+  function buildOrderBook() {
+    midPrice += (Math.random() - 0.5) * 0.5;
+    const bids = [], asks = [];
+    for (let i = 0; i < 5; i++) {
+      bids.push({ price: (midPrice - (i+1)*0.25).toFixed(2), size: (Math.random()*800+50).toFixed(0) });
+      asks.push({ price: (midPrice + (i+1)*0.25).toFixed(2), size: (Math.random()*800+50).toFixed(0) });
+    }
+    const maxSz = 850;
+    document.getElementById('bids').innerHTML = bids.map(b => `
+      <div class="ob-row">
+        <span style="color:var(--accent3)">${b.price}</span>
+        <span>${b.size}</span>
+        <div class="ob-bar" style="width:${(b.size/maxSz*100)}%"></div>
+      </div>`).join('');
+    document.getElementById('asks').innerHTML = asks.map(a => `
+      <div class="ob-row">
+        <span style="color:var(--accent2)">${a.price}</span>
+        <span>${a.size}</span>
+        <div class="ob-bar" style="width:${(a.size/maxSz*100)}%"></div>
+      </div>`).join('');
+  }
+
+  buildOrderBook();
+  setInterval(buildOrderBook, 600);
+
+  /* ---- LATENCY DISPLAY ---- */
+  const latEl = document.getElementById('latency');
+  setInterval(() => {
+    const ns = Math.floor(Math.random() * 200 + 750);
+    latEl.innerHTML = ns + '<span style="font-size:1rem">ns</span>';
+  }, 800);
+
+  /* ---- LATENCY BARS (animate on load) ---- */
+  const bars = [
+    { id: 'bar1', pct: 10 },
+    { id: 'bar2', pct: 14 },
+    { id: 'bar3', pct: 5 },
+    { id: 'bar4', pct: 25 },
+    { id: 'bar5', pct: 46 },
+    { id: 'bar6', pct: 100 },
+  ];
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        bars.forEach(b => {
+          const el = document.getElementById(b.id);
+          if (el) {
+            setTimeout(() => { el.style.width = b.pct + '%'; }, 200);
+          }
+        });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const howSection = document.querySelector('.how');
+  if (howSection) observer.observe(howSection);
+</script>
+</body>
+</html>
