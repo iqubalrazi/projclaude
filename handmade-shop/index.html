@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Hands — original handmade work from independent makers</title>
+<meta name="description" content="Paintings, ceramics, weaving, prints, silver and wood, made by hand by independent makers. Signed, certified and insured to your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EEEFEA;     /* limestone wall */
+  --paper:#FBFBF8;      /* mats, surfaces */
+  --ink:#18223D;        /* deep indigo: text, primary buttons */
+  --room:#1B2540;       /* the dark gallery room */
+  --room-lit:#3A4873;   /* where the spotlight falls */
+  --ochre:#C4922B;      /* tags and the brand mark only */
+  --line:#D2D5CC;
+  --muted:#5E6679;
+  --danger:#A3303B;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --body:"Hanken Grotesk", system-ui, sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{background:var(--ground);scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink);background:var(--ground);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
+p{margin:0}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(238,239,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:18px var(--gutter);max-width:1520px;margin:0 auto}
+.brand{font-family:var(--display);font-size:26px;text-decoration:none;display:flex;align-items:center;gap:10px;justify-self:center;grid-column:2}
+.brand svg{width:28px;height:28px}
+.nav-left,.nav-right{display:flex;gap:28px;align-items:center;font-size:15px}
+.nav-left{grid-column:1;grid-row:1}
+.nav-right{grid-column:3;justify-self:end}
+.nav-left a,.nav-right a,.nav-right button{text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer;border-bottom:1px solid transparent}
+.nav-left a[aria-current="page"],.nav-right a[aria-current="page"]{border-bottom-color:var(--ink)}
+.nav-left a:hover,.nav-right a:hover,.nav-right button:hover{border-bottom-color:var(--muted)}
+.count-badge{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+main{max-width:1520px;margin:0 auto;padding:0 var(--gutter) 120px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;padding:14px 28px;cursor:pointer;font-weight:500;font-size:15px;letter-spacing:.01em;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:#2B3863}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.light:hover{background:#fff}
+.btn.outline-light{background:transparent;color:var(--paper);border-color:rgba(251,251,248,.5)}
+.btn.outline-light:hover{border-color:var(--paper)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:7px 14px;font-size:14px}
+.btn.wide{width:100%}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.textlink{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- hero: the lit room ---------- */
+.hero{margin:0 calc(50% - 50vw);background:radial-gradient(ellipse 38% 70% at 66% 42%, var(--room-lit) 0%, #26325A 38%, var(--room) 78%);color:var(--paper);overflow:hidden}
+.hero-inner{max-width:1520px;margin:0 auto;padding:clamp(56px,9vw,120px) var(--gutter) clamp(56px,8vw,104px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(48px,7.2vw,112px);line-height:.98}
+.hero h1 em{font-style:italic}
+.hero p.lede{max-width:38ch;margin:28px 0 36px;color:rgba(251,251,248,.78);font-size:18px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hanging{display:flex;align-items:flex-end;gap:36px;justify-content:center}
+.hanging .mat{background:var(--paper);padding:clamp(14px,2vw,26px);box-shadow:0 50px 80px -30px rgba(0,0,0,.65),0 10px 20px -10px rgba(0,0,0,.4);max-width:min(100%,520px);text-decoration:none;display:block}
+.hanging .mat svg,.hanging .mat img{width:100%;height:auto;max-height:56vh;object-fit:contain}
+.wall-label{flex:0 0 190px;font-size:14px;line-height:1.5;color:rgba(251,251,248,.82);padding-bottom:6px}
+.wall-label .t{font-family:var(--display);font-style:italic;font-size:20px;color:var(--paper);line-height:1.2;margin-bottom:6px}
+.wall-label .p{margin-top:12px;color:var(--paper);font-size:16px}
+.wall-label a{display:inline-block;margin-top:14px;color:var(--paper)}
+@media (prefers-reduced-motion:no-preference){
+  .hero.first .hanging{animation:lightsUp 1.8s cubic-bezier(.2,.6,.2,1) both}
+  @keyframes lightsUp{from{filter:brightness(.25)}to{filter:brightness(1)}}
+}
+
+/* ---------- promises ---------- */
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.promises h3{font-size:21px;margin-bottom:6px}
+.promises p{color:var(--muted);font-size:15px;max-width:34ch}
+
+/* ---------- section heads ---------- */
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:96px 0 28px}
+.section-head h2{font-size:clamp(36px,4.4vw,60px)}
+.section-head p{color:var(--muted);max-width:44ch}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:48px}
+.search{flex:0 1 280px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 2px}
+.search:focus{border-bottom-color:var(--ink);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:4px 20px}
+.chip{border:0;background:none;padding:4px 0;cursor:pointer;font-size:15px;color:var(--muted);border-bottom:1px solid transparent}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.toolbar label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;color:var(--muted)}
+.toolbar input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px}
+.toolbar select{border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 2px;font-size:14px}
+.toolbar .end{margin-left:auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.result-count{color:var(--muted);font-size:14px;margin:-32px 0 32px}
+
+/* ---------- collection grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:72px 44px;align-items:end}
+.card{text-decoration:none;color:inherit;display:block}
+.card .mat{background:var(--paper);padding:18px;position:relative;box-shadow:0 1px 0 rgba(24,34,61,.06),0 22px 40px -28px rgba(24,34,61,.55);transition:box-shadow .3s}
+.card:hover .mat{box-shadow:0 1px 0 rgba(24,34,61,.06),0 34px 54px -30px rgba(24,34,61,.7)}
+.card .mat svg,.card .mat img{width:100%;height:auto}
+.card .cap{margin-top:18px}
+.card h3{font-size:21px;line-height:1.2}
+.card .maker{color:var(--muted);font-size:14px;margin-top:4px}
+.card .price{margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}
+.card .price span{color:var(--muted);margin-left:8px;font-size:13px}
+.tag{position:absolute;top:-10px;right:18px;background:var(--ochre);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.02em;padding:4px 10px 4px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
+.card.sold .mat > :not(.tag){opacity:.5;filter:grayscale(.6)}
+
+/* true-size wall: tiles sized to real width, hung on one baseline */
+.wall{display:flex;flex-wrap:wrap;align-items:flex-end;gap:72px 48px;padding:32px 0 12px;border-bottom:1px solid var(--ink)}
+.wall .card{flex:none}
+.wall .card .mat{padding:6px}
+.wall .card h3{font-size:17px}
+.wall .card .tag{right:auto;left:0;top:-28px;white-space:nowrap}
+.scale-note{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:14px;margin:-16px 0 32px}
+.scale-note[hidden]{display:none}
+.scale-note .ruler{flex:none;height:10px;border:1px solid var(--muted);border-top:0;width:calc(var(--k) * 30px);background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px calc(var(--k)*10px))}
+
+.empty{padding:80px 0;text-align:center;color:var(--muted)}
+.empty h2{color:var(--ink);font-size:36px;margin-bottom:10px}
+.empty .btn{margin-top:24px}
+
+/* ---------- makers ---------- */
+.makers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.maker-row{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:28px 28px 28px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:start}
+.maker-row .mini{background:var(--paper);padding:6px;box-shadow:0 12px 20px -16px rgba(24,34,61,.6)}
+.maker-row h3{font-size:24px}
+.maker-row .craft{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.maker-row p.bio{font-size:15px;max-width:40ch}
+.maker-row:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.maker-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;padding:72px 0 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.maker-hero h1{font-size:clamp(52px,7vw,104px)}
+.maker-hero .craft{color:var(--muted);margin-top:14px;font-size:18px}
+.maker-hero .bio{font-size:20px;line-height:1.6;max-width:44ch;font-family:var(--display)}
+
+/* ---------- piece page ---------- */
+.crumbs{display:flex;gap:10px;font-size:14px;color:var(--muted);margin:36px 0 28px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.detail{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.stage{background:radial-gradient(ellipse 70% 80% at 50% 40%, #F7F8F4 0%, #E2E4DD 100%);padding:clamp(28px,6vw,88px);display:grid;place-items:center;position:sticky;top:96px}
+.stage .mat{background:var(--paper);padding:clamp(14px,2vw,24px);box-shadow:0 40px 60px -34px rgba(24,34,61,.6);border:0;cursor:zoom-in;display:block}
+.stage .mat img{max-height:64vh;width:auto;height:auto}
+.stage .mat svg,.viewer-inner .mat svg{width:100%;height:auto}
+.stage .zoomhint{position:absolute;right:16px;bottom:14px;font-size:13px;color:var(--muted)}
+.detail .info{padding-top:8px}
+.detail h1{font-size:clamp(40px,4.6vw,68px)}
+.detail .by{font-size:18px;margin:14px 0 32px}
+.detail .by a{text-underline-offset:4px}
+.priceline{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.bigprice{font-family:var(--display);font-size:36px;font-variant-numeric:lining-nums}
+.avail{font-size:14px;color:var(--muted)}
+.buy{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:28px 0 8px}
+.buy .btn{flex:1 1 220px}
+.savebtn{flex:0 0 auto!important;padding:14px 18px}
+.savebtn svg{width:18px;height:18px}
+.savebtn[aria-pressed="true"] svg path{fill:currentColor}
+.story{font-family:var(--display);font-size:20px;line-height:1.6;max-width:46ch;margin:44px 0}
+dl.specs{display:grid;grid-template-columns:120px 1fr;gap:12px 24px;margin:0;padding:24px 0;border-top:1px solid var(--line)}
+dl.specs dt{color:var(--muted);font-size:14px;padding-top:2px}
+dl.specs dd{margin:0}
+.assure{border-top:1px solid var(--line);padding:24px 0 0}
+.assure details{border-bottom:1px solid var(--line);padding:16px 0}
+.assure summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+.assure summary::after{content:"+";font-size:20px;line-height:1;color:var(--muted)}
+.assure details[open] summary::after{content:"–"}
+.assure summary::-webkit-details-marker{display:none}
+.assure details p{color:var(--muted);margin-top:10px;max-width:52ch;font-size:15px}
+
+/* lightbox */
+dialog.viewer{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+dialog.viewer::backdrop{background:rgba(20,27,48,.94)}
+.viewer-inner{width:100%;height:100%;display:grid;place-items:center;padding:56px 24px}
+.viewer-inner .mat{background:var(--paper);padding:20px;max-width:min(92vw,1100px)}
+.viewer-inner .mat img{max-height:82vh;width:auto;height:auto}
+.viewer .close{position:fixed;top:20px;right:28px;background:none;border:0;color:var(--paper);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- bag drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,27,48,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;visibility:hidden}
+body.bag-open .scrim{opacity:1;pointer-events:auto}
+body.bag-open .drawer{transform:none;visibility:visible}
+.drawer header{display:flex;justify-content:space-between;align-items:baseline;padding:28px 32px 20px;border-bottom:1px solid var(--line)}
+.drawer h2{font-size:32px}
+.drawer .x{border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.drawer .items{flex:1;overflow:auto;padding:8px 32px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.line .thumb{background:var(--ground);padding:5px}
+.line h3{font-size:18px;line-height:1.2}
+.line small{color:var(--muted);display:block;font-size:13px;margin-top:2px}
+.line .amt{font-variant-numeric:tabular-nums}
+.drawer footer{padding:24px 32px 32px;border-top:1px solid var(--line);background:var(--paper)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}
+.qty button{border:0;background:none;width:32px;height:32px;cursor:pointer}
+.qty span{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;margin:6px 0;font-variant-numeric:tabular-nums}
+.sum.total{font-family:var(--display);font-size:22px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.note{color:var(--muted);font-size:14px}
+
+/* ---------- checkout ---------- */
+.steps{display:flex;gap:28px;list-style:none;padding:0;margin:40px 0 0;font-size:14px;color:var(--muted);counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s) ". "}
+.steps li[aria-current="step"]{color:var(--ink);font-weight:500}
+.page-title{font-size:clamp(44px,5.4vw,80px);margin:24px 0 48px}
+.checkout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+fieldset{border:0;padding:0;margin:0 0 44px}
+legend{font-family:var(--display);font-size:28px;margin-bottom:18px;padding:0}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.field{grid-column:span 6;display:flex;flex-direction:column;gap:6px}
+.field.half{grid-column:span 3}
+.field.third{grid-column:span 2}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:12px 14px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
+.field textarea{min-height:120px;resize:vertical}
+.field .err{color:var(--danger);font-size:13px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.panel{background:var(--paper);padding:32px}
+.panel h2{font-size:28px;margin-bottom:8px}
+.sticky{position:sticky;top:96px}
+.phone{display:flex;border:1px solid var(--line);background:var(--paper);border-radius:2px}
+.phone span{padding:12px 0 12px 14px;color:var(--muted)}
+.phone input{border:0!important;box-shadow:none!important}
+.phone:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.field.invalid .phone{border-color:var(--danger)}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.check input{accent-color:var(--ink);width:16px;height:16px}
+/* emails */
+.receipt-status{margin-top:10px;font-size:16px;color:var(--ink)!important}
+.mail-setup{padding:18px 20px;margin-bottom:28px;border-left:3px solid var(--line);background:var(--paper)}
+.mail-setup.ok{border-left-color:#2F6B4A}
+.mail-setup.warn{border-left-color:var(--ochre)}
+.mail-setup p{margin-bottom:8px}
+.mail-setup code{font-size:13px;background:var(--ground);padding:1px 5px}
+.mail-settings{max-width:560px}
+.mail-settings .field{display:flex;flex-direction:column;gap:6px}
+.mail-settings input{border:1px solid var(--line);background:var(--paper);padding:10px 12px}
+.pill.ok{background:#DDEBE2}
+.mail-preview{width:min(680px,94vw);height:88vh;margin:5vh auto 0;display:flex;flex-direction:column;background:var(--paper)}
+.mail-meta{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;display:grid;gap:4px}
+.mail-meta span{display:inline-block;width:64px;color:var(--muted)}
+.mail-preview iframe{flex:1;border:0;width:100%;background:#EEEFEA}
+.fields[hidden],.pay-panel[hidden],.mode-body[hidden],.sum[hidden]{display:none}
+/* payment step */
+.pay{display:grid;grid-template-columns:minmax(170px,210px) minmax(0,1fr);border:1px solid var(--line);background:var(--paper)}
+.checkout > form{min-width:0}
+.pay-tabs{display:flex;flex-direction:column;border-right:1px solid var(--line);background:#F3F4F0}
+.pay-tab{text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 18px;cursor:pointer;position:relative}
+.pay-tab small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.35}
+.pay-tab strong{font-weight:600;font-size:15px}
+.pay-tab[aria-selected="true"]{background:var(--paper);margin-right:-1px}
+.pay-tab[aria-selected="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink)}
+.pay-tab:focus-visible{outline-offset:-3px}
+.pay-panel{padding:24px;display:grid;gap:14px;align-content:start;min-height:320px}
+.pay-panel .field{display:flex;flex-direction:column;gap:6px}
+.pay-panel .fields{gap:14px}
+.mode{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px 16px;cursor:pointer;background:var(--paper)}
+.mode:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mode input{accent-color:var(--ink);margin-top:4px}
+.mode > span{flex:1}
+.mode small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.mode-body{padding:2px 0 8px 30px}
+.saved-cards{display:grid;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--line);padding:12px;cursor:pointer;font-size:14px;background:var(--paper);position:relative}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.mono{flex:none;width:32px;height:32px;border-radius:50%;background:#E4E7EF;color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.02em}
+.mono.big{width:64px;height:64px;font-size:20px;margin:0 auto 18px}
+.otherbank{margin-top:10px;border:1px solid var(--line);background:var(--paper);padding:11px 12px;width:100%}
+.inline{display:flex;gap:8px}
+.inline input{flex:1}
+.okmsg{color:#2F6B4A;font-size:13px}
+.cardnum{position:relative}
+.cardnum input{padding-right:110px}
+.brandbadge{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--ink);background:#E4E7EF;padding:2px 8px;border-radius:3px}
+.brandbadge:empty{display:none}
+.flabel{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
+.seg{display:flex;gap:18px;padding:4px 0}
+.seg label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.seg input{accent-color:var(--ink)}
+/* payment dialog */
+dialog.payflow{border:0;padding:0;width:min(440px,94vw);background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog.payflow::backdrop{background:rgba(20,27,48,.6)}
+.pf-head{display:flex;justify-content:space-between;padding:16px 24px;background:var(--room);color:var(--paper);font-weight:500}
+.pf-head span:first-child{font-family:var(--display);font-size:18px}
+.pf-body{padding:28px 28px 8px;text-align:center}
+.pf-body.left{text-align:left}
+.pf-body h2{font-size:28px;margin-bottom:12px;outline:none}
+.pf-body p{margin-bottom:10px}
+.pf-issuer{font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:10px;align-items:center}
+.pf-demo{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:14px 24px;margin:12px 0 0;background:#F6F0E1;font-size:14px}
+.pf-demo span{color:var(--muted)}
+.pf-demo-note{font-size:13px;color:var(--muted);background:#F6F0E1;padding:8px 12px;margin-top:12px}
+.pf-cancel{display:block;margin:14px auto 20px;font-size:14px;color:var(--muted)}
+.pf-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 16px}
+.otp{width:100%;font-size:28px;letter-spacing:.5em;text-align:center;padding:12px;border:1px solid var(--line);margin-top:4px;font-variant-numeric:tabular-nums}
+.otp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#payflow .err{color:var(--danger);font-size:14px;min-height:20px;margin:6px 0}
+.bankpage .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.bankpage .field input{border:1px solid var(--line);padding:11px 12px}
+.qr{width:220px;margin:6px auto 16px;border:1px solid var(--line)}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid #E4E7EF;border-top-color:var(--ink);margin:0 auto 20px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mark{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;font-size:26px;font-weight:600}
+.mark.fail{background:#F6E2E4;color:var(--danger)}
+.demo{border-left:2px solid var(--ochre);padding:4px 0 4px 16px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.confirm{max-width:680px;margin:96px auto 0;text-align:center}
+.confirm h1{font-size:clamp(48px,6vw,88px);margin-bottom:18px}
+.confirm > p{font-size:18px;color:var(--muted)}
+.confirm .panel{text-align:left;margin:40px 0}
+
+/* ---------- studio ---------- */
+.studio-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:56px 0 32px}
+.studio-head h1{font-size:clamp(44px,5vw,72px)}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.tabs a{padding:12px 0;text-decoration:none;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:56px;margin-bottom:40px}
+.stats div{font-size:14px;color:var(--muted)}
+.stats strong{display:block;font-family:var(--display);font-weight:400;font-size:40px;color:var(--ink);font-variant-numeric:lining-nums}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;font-size:13px;color:var(--muted)}
+td .thumb{width:56px;background:var(--ground);padding:4px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td a{text-underline-offset:3px}
+.actions{display:flex;gap:8px;justify-content:flex-end}
+.status{border:1px solid var(--line);padding:6px 8px;background:var(--paper)}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#E4E7EF}
+.pill.out{background:#F1E6CC}
+.order-items{font-size:14px;color:var(--muted)}
+.editor{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:64px;align-items:start}
+.photo-drop{border:1px dashed var(--muted);padding:20px;text-align:center;background:var(--paper)}
+.photo-drop .preview{background:var(--ground);padding:16px;margin-bottom:14px;display:grid;place-items:center}
+.photo-drop .preview img,.photo-drop .preview svg{max-height:320px;width:auto}
+.photo-drop .note{margin-top:12px}
+.scroll-x{overflow-x:auto}
+
+/* ---------- footer ---------- */
+.foot{background:var(--room);color:rgba(251,251,248,.75)}
+.foot-inner{max-width:1520px;margin:0 auto;padding:80px var(--gutter) 40px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:56px}
+.foot h2{font-size:clamp(32px,3.4vw,48px);color:var(--paper);margin-bottom:12px}
+.foot form{display:flex;gap:0;margin-top:24px;max-width:460px;border-bottom:1px solid rgba(251,251,248,.4)}
+.foot input{flex:1;background:transparent;border:0;color:var(--paper);padding:12px 2px}
+.foot input::placeholder{color:rgba(251,251,248,.5)}
+.foot input:focus{outline:none}
+.foot form button{background:none;border:0;color:var(--paper);cursor:pointer;font-weight:500;padding:0 4px}
+.foot h3{font-family:var(--body);font-size:14px;font-weight:600;color:var(--paper);margin-bottom:14px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--paper);text-decoration:underline}
+.foot .small{grid-column:1/-1;border-top:1px solid rgba(251,251,248,.15);padding-top:24px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot :focus-visible{outline-color:var(--paper)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--paper);padding:14px 22px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-size:15px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1180px){
+  .checkout{grid-template-columns:1fr}
+  .checkout .sticky{position:static;order:-1}
+}
+@media (max-width:1000px){
+  .makers{grid-template-columns:repeat(2,1fr)}
+  .top-inner{grid-template-columns:auto 1fr;row-gap:10px}
+  .brand{grid-column:1;justify-self:start}
+  .nav-right{grid-column:2}
+  .nav-left{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:860px){
+  .hero-inner,.detail,.checkout,.editor,.maker-hero{grid-template-columns:1fr}
+  .hanging{flex-direction:column;align-items:flex-start}
+  .wall-label{flex:none}
+  .promises{grid-template-columns:1fr;gap:20px}
+  .makers{grid-template-columns:1fr}
+  .stage,.sticky{position:static}
+  .toolbar .end{margin-left:0}
+  .field.half,.field.third{grid-column:span 6}
+  .pay{grid-template-columns:1fr}
+  .pay-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .pay-tab{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line);max-width:170px}
+  .pay-tab[aria-selected="true"]::before{top:auto;right:0;width:auto;height:3px}
+  .mode-body{padding-left:0}
+  .foot-inner{grid-template-columns:1fr 1fr}
+  .foot-inner > :first-child{grid-column:1/-1}
+  .nav-left,.nav-right{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-inner">
+    <nav class="nav-left" aria-label="Main">
+      <a href="#/" data-nav="shop">Collection</a>
+      <a href="#/makers" data-nav="makers">Makers</a>
+      <a href="#/studio" data-nav="studio">Seller studio</a>
+    </nav>
+    <a class="brand" href="#/" aria-label="Two Hands, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26c0-8 2-14 5-18 1.5 3 2 7 2 11M26 26c0-8-2-14-5-18-1.5 3-2 7-2 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 27h24" stroke="#C4922B" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Two Hands
+    </a>
+    <div class="nav-right">
+      <a href="#/saved" data-nav="saved">Saved <span class="count-badge" id="savedCount">0</span></a>
+      <button data-action="open-bag" aria-haspopup="dialog">Bag <span class="count-badge" id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <h2>Hear about new work first.</h2>
+      <p>One email when makers release new pieces, usually twice a month. Most one-of-a-kind work sells within a week.</p>
+      <form id="newsForm" novalidate>
+        <label class="sr" for="newsEmail">Email address</label>
+        <input id="newsEmail" type="email" placeholder="Your email address" autocomplete="email">
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+    <div>
+      <h3>Shop</h3>
+      <ul><li><a href="#/">The collection</a></li><li><a href="#/makers">The makers</a></li><li><a href="#/saved">Saved pieces</a></li></ul>
+    </div>
+    <div>
+      <h3>Sell with us</h3>
+      <ul><li><a href="#/studio">Seller studio</a></li><li><a href="#/studio/edit/new">List a piece</a></li><li><a href="#/studio/orders">Orders</a></li></ul>
+    </div>
+    <div class="small"><span>© 2026 Two Hands. Every piece is made by hand by the person named on it.</span><span>Demo shop. No payments are taken.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" data-action="close-bag"></div>
+<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-label="Your bag"></aside>
+<dialog class="viewer" id="viewer" aria-label="Larger view"></dialog>
+<dialog class="payflow" id="payflow" aria-label="Complete your payment"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- data ---------- */
+const KEY = 'twohands.in.v1';   // new key: older dollar-priced data is not carried over
+const MEDIUMS = ['Painting','Ceramics','Textile','Print','Jewellery','Woodwork'];
+const SHIP_FLAT = 499;          // insured shipping anywhere in India
+const FREE_SHIP_FROM = 5000;    // shown to buyers as "above ₹4,999"
+const EMI_FROM = 15000;         // no-cost EMI on card payments from this amount
+const EMI_MONTHS = [3, 6];
+const STATES = ['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+
+const MAKERS = {
+  'Meera Iyer':      {craft:'Painter', place:'Alibaug, Maharashtra', bio:'Paints outdoors along the Konkan coast, mostly the soft grey light just before and after the monsoon. Works in oil on linen and gouache on board.'},
+  'Arjun Rao':       {craft:'Potter', place:'Puducherry', bio:'Throws stoneware and porcelain, and fires a wood kiln near Auroville twice a year with three friends. No two firings come out alike.'},
+  'Kavya Shah':      {craft:'Weaver', place:'Bhuj, Kutch', bio:'Weaves on a pit loom and dyes her own wool and cotton with natural indigo from a vat in her courtyard.'},
+  'Sameer Kulkarni': {craft:'Printmaker', place:'Vadodara, Gujarat', bio:'Cuts lino and woodblocks and prints by hand on an old etching press. Editions are small and never reprinted.'},
+  'Priya Raman':     {craft:'Silversmith', place:'Jaipur, Rajasthan', bio:'Works only in recycled silver, forging and casting everything at a single bench in the walled city.'},
+  'Dev Malhotra':    {craft:'Woodworker', place:'Dehradun, Uttarakhand', bio:'Makes boards, stools and spoons from fallen sheesham and walnut in the Doon valley, mostly with hand tools.'}
+};
+
+// Pricing: under ₹10,000 ends in 99 (everyday-purchase feel); ₹10,000+ is a round figure (art feel).
+const SEED = [
+  {title:'Monsoon light, Alibaug',maker:'Meera Iyer',medium:'Painting',w:60,h:45,d:3,materials:'Oil on linen, stretched on teak',price:48000,stock:1,edition:null,year:2026,story:'Painted over three mornings in late September, when the rain stops for an hour and the whole sea turns the colour of slate. The ochre band is the sand bar that shows at low tide.'},
+  {title:'Tall jug with ash glaze',maker:'Arjun Rao',medium:'Ceramics',w:14,h:31,d:14,materials:'Stoneware, wood-ash glaze, wood fired',price:5999,stock:1,edition:null,year:2026,story:'Thrown in two sections and joined. The glaze ran where the flame hit hardest in the kiln, which is why one side is greener than the other.'},
+  {title:'Indigo field runner',maker:'Kavya Shah',medium:'Textile',w:40,h:160,d:1,materials:'Hand-spun Kala cotton and wool, natural indigo, pit-loom woven',price:24500,stock:1,edition:null,year:2026,story:'Woven over three weeks. The indigo was dyed in four dips, so the blues shift slightly along the length, the way they do in Kutch.'},
+  {title:'Lalbagh, March',maker:'Sameer Kulkarni',medium:'Print',w:30,h:40,d:0,materials:'Reduction linocut on handmade cotton rag paper',price:4499,stock:14,edition:20,year:2026,story:'A three-colour reduction print, which means the block is destroyed as it is cut. There will never be more than twenty.'},
+  {title:'Hammered silver band',maker:'Priya Raman',medium:'Jewellery',w:2,h:2,d:0.5,materials:'Recycled 925 sterling silver, 4mm wide, hallmarked',price:3499,stock:3,edition:null,year:2026,story:'Forged from scrap silver and hammered on a steel mandrel. Each one is sized to order; add your ring size in the note at checkout.'},
+  {title:'Sheesham serving board',maker:'Dev Malhotra',medium:'Woodwork',w:22,h:48,d:2,materials:'Sheesham (Indian rosewood), food-safe oil and beeswax',price:3999,stock:2,edition:null,year:2026,story:'Cut from a sheesham that came down in a storm near Rajpur. Finished by hand with oil; re-oil it every few months and it will last for generations.'},
+  {title:'Quiet interior',maker:'Meera Iyer',medium:'Painting',w:30,h:30,d:2,materials:'Gouache on gessoed board',price:16500,stock:0,edition:null,year:2025,story:'A small study of the corner of my kitchen in the late-afternoon light.'},
+  {title:'Moon jar, small',maker:'Arjun Rao',medium:'Ceramics',w:24,h:24,d:24,materials:'Porcelain, clear glaze, gas fired',price:18500,stock:1,edition:null,year:2026,story:'Made from two bowls joined at the rim, so there is a faint seam around the middle. It leans very slightly, as they do.'},
+  {title:'Kutch stripe cushion cover',maker:'Kavya Shah',medium:'Textile',w:45,h:45,d:1,materials:'Hand-woven Kala cotton, wooden buttons',price:2499,stock:4,edition:null,year:2026,story:'Woven from the ends of other projects, so the stripes on each one are different.'},
+  {title:'Three egrets',maker:'Sameer Kulkarni',medium:'Print',w:50,h:35,d:0,materials:'Woodcut on handmade cotton rag paper',price:6499,stock:6,edition:12,year:2025,story:'Cut from a single block of teak. The egrets stand in the paddy behind my studio most evenings.'},
+  {title:'Pebble pendant',maker:'Priya Raman',medium:'Jewellery',w:3,h:4,d:0.6,materials:'925 sterling silver, oxidised, 45cm chain, hallmarked',price:4499,stock:1,edition:null,year:2026,story:'Cast from a pebble I picked up on the beach at Gokarna.'},
+  {title:'Three-legged stool',maker:'Dev Malhotra',medium:'Woodwork',w:34,h:44,d:34,materials:'Hand-cleft walnut, sheesham wedges',price:13500,stock:1,edition:null,year:2026,story:'Made without power tools: cleft, shaved on a horse, and wedged while the wood was still drying.'}
+];
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function seedState(){
+  const now = Date.now();
+  return {pieces: SEED.map((p,i)=>({...p,id:'p'+(i+1),photo:null,created:now - i*86400000})), orders:[], bag:[], saved:[], subscribers:[], savedCards:[], outbox:[], settings:{sellerEmail:''}};
+}
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.pieces)) return {saved:[],subscribers:[],savedCards:[],outbox:[],settings:{sellerEmail:''},...s}; }catch(e){}
+  return seedState();
+}
+let S = load();
+// an email that was mid-send when the page closed never got an answer: mark it for retry
+S.outbox.forEach(m=>{ if(m.status==='Sending'){ m.status='Not sent'; m.error='The page closed before the email server answered. Press Retry.'; } });
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch(e){ toast('Browser storage is full. Remove a photo or a listing and try again.'); return false; }
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Indian digit grouping: ₹1,24,500
+const money = n => '₹' + Math.round(Number(n)).toLocaleString('en-IN');
+const emiMonthly = (amount, months) => Math.ceil(amount / months);
+const emiLine = amount => amount >= EMI_FROM ? `No-cost EMI from ${money(emiMonthly(amount, Math.max(...EMI_MONTHS)))}/month` : '';
+const piece = id => S.pieces.find(p => p.id === id);
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const makerNames = () => [...new Set(S.pieces.map(p=>p.maker))];
+const makerBySlug = sl => makerNames().find(n => slug(n)===sl);
+const makerInfo = n => MAKERS[n] || {craft:'Maker', place:'', bio:''};
+const sizeText = p => { const f = n => (Math.round(n*10)/10).toString(); return p.d ? `${f(p.w)} × ${f(p.h)} × ${f(p.d)} cm` : `${f(p.w)} × ${f(p.h)} cm`; };
+function availText(p){
+  if(p.stock <= 0) return 'Sold';
+  if(p.edition) return `Edition of ${p.edition}, ${p.stock} left`;
+  if(p.stock === 1) return 'One of a kind';
+  return `${p.stock} available`;
+}
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2800); }
+
+/* ---------- procedural artwork (stands in until a maker uploads a photo) ---------- */
+function rng(seed){ let h=1779033703^seed.length; for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return () => { h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
+const PALETTES = [
+  ['#E9E1CF','#2F4A6D','#C4922B','#8A9A7B','#B35C44'],
+  ['#EFE8DC','#1E2943','#7A8FB3','#D9B26A','#5E7D6B'],
+  ['#E4E7E1','#9C3D2E','#E2B65C','#36565E','#C9CDBF'],
+  ['#F1ECE2','#4B5D3A','#A7B48A','#D6C59A','#2E3B4E'],
+  ['#E8E4EC','#3D3561','#B98AA0','#E3C77E','#6F8C9E']
+];
+const SHARED_DEFS = `<filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer></filter>`;
+// width/height ratio of the drawn placeholder (matches the clamping in art())
+function artRatio(p){ if(p.medium==='Jewellery') return 1; return 400 / Math.max(160, Math.min(Math.round(400*(p.h/p.w)), 900)); }
+// inline width for a mat holding a drawn piece, so it fills `vh` of the viewport height at most
+function matWidth(p, vh, maxPx){ return p.photo ? '' : `style="width:min(100%, ${maxPx}px, calc(${vh}vh * ${artRatio(p).toFixed(4)}))"`; }
+function art(p){
+  if(p.photo) return `<img src="${p.photo}" alt="${esc(p.title)} by ${esc(p.maker)}" loading="lazy">`;
+  const r = rng(p.id + p.title);
+  const pal = PALETTES[Math.floor(r()*PALETTES.length)];
+  const pick = () => pal[1+Math.floor(r()*4)];
+  let W = 400, H = Math.round(400 * (p.h / p.w));
+  H = Math.max(160, Math.min(H, 900));
+  if(p.medium==='Jewellery') H = 400;
+  let g = '';
+  switch(p.medium){
+    case 'Painting': {
+      g += `<rect width="${W}" height="${H}" fill="${pal[0]}"/>`;
+      const bands = 2 + Math.floor(r()*3); let y = H*0.08;
+      for(let i=0;i<bands;i++){
+        const bh = (H*0.84/bands) * (0.7 + r()*0.5);
+        g += `<rect x="${W*0.08 + r()*8}" y="${y}" width="${W*0.84 - r()*16}" height="${Math.min(bh, H*0.92 - y)}" rx="6" fill="${pick()}" opacity="${0.78 + r()*0.22}" filter="url(#soft)"/>`;
+        y += bh + H*0.02; if(y > H*0.9) break;
+      }
+      for(let i=0;i<60;i++){ const yy=r()*H; g += `<path d="M${r()*W} ${yy} q ${20+r()*40} ${r()*6-3} ${60+r()*80} 0" stroke="${r()<.5?pal[0]:'#fff'}" stroke-width="${0.5+r()*1.5}" opacity=".18" fill="none"/>`; }
+      break; }
+    case 'Ceramics': {
+      g += `<rect width="${W}" height="${H}" fill="${pal[0]}"/><ellipse cx="${W/2}" cy="${H*0.9}" rx="${W*0.32}" ry="${H*0.025}" fill="#000" opacity=".14" filter="url(#soft)"/>`;
+      const cx=W/2, top=H*0.12, bot=H*0.9, neck=W*(0.08+r()*0.1), belly=W*(0.2+r()*0.12), foot=W*(0.1+r()*0.06), by=top+(bot-top)*(0.45+r()*0.2);
+      const path = `M${cx-neck} ${top} C ${cx-neck} ${top+(by-top)*0.4}, ${cx-belly} ${by-(by-top)*0.4}, ${cx-belly} ${by} S ${cx-foot} ${bot-10}, ${cx-foot} ${bot} L ${cx+foot} ${bot} C ${cx+foot} ${bot-10}, ${cx+belly} ${by+(bot-by)*0.5}, ${cx+belly} ${by} S ${cx+neck} ${top+(by-top)*0.4}, ${cx+neck} ${top} Z`;
+      g += `<defs><clipPath id="v${p.id}"><path d="${path}"/></clipPath><linearGradient id="vs${p.id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+      g += `<path d="${path}" fill="${pal[3]}"/>`;
+      let drips = `M0 0 H${W} V${by}`; for(let x=W; x>=0; x-=20){ drips += ` L${x} ${by - 20 + r()*50}`; }
+      g += `<path d="${drips} Z" fill="${pick()}" clip-path="url(#v${p.id})"/>`;
+      g += `<rect width="${W}" height="${H}" fill="url(#vs${p.id})" clip-path="url(#v${p.id})"/>`;
+      g += `<ellipse cx="${cx}" cy="${top}" rx="${neck}" ry="${neck*0.25}" fill="#000" opacity=".35"/>`;
+      break; }
+    case 'Textile': {
+      let y = 0;
+      while(y < H){ const h = 6 + r()*40; g += `<rect y="${y}" width="${W}" height="${h+1}" fill="${r()<0.35?pal[0]:pick()}"/>`; y += h; }
+      g = `<defs><pattern id="weave${p.id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="#000" opacity=".08"/><rect y="3" width="6" height="1" fill="#fff" opacity=".09"/></pattern></defs>` + g + `<rect width="${W}" height="${H}" fill="url(#weave${p.id})"/>`;
+      break; }
+    case 'Print': {
+      const ink = pick();
+      g += `<defs><clipPath id="pc${p.id}"><rect x="${W*0.1}" y="${H*0.08}" width="${W*0.8}" height="${H*0.7}"/></clipPath></defs>`;
+      g += `<rect width="${W}" height="${H}" fill="${pal[0]}"/><rect x="${W*0.1}" y="${H*0.08}" width="${W*0.8}" height="${H*0.7}" fill="${ink}"/>`;
+      const cx=W*0.3+r()*W*0.4, cy=H*0.2+r()*H*0.3;
+      for(let i=0;i<14;i++){ g += `<circle cx="${cx}" cy="${cy}" r="${10+i*13}" fill="none" stroke="${pal[0]}" stroke-width="${2+r()*3}" clip-path="url(#pc${p.id})"/>`; }
+      for(let i=0;i<5;i++){ const x=W*0.15+r()*W*0.7; g += `<path d="M${x} ${H*0.78} l ${r()*14-7} -${60+r()*90}" stroke="${pal[0]}" stroke-width="3" clip-path="url(#pc${p.id})"/>`; }
+      g += `<path d="M${W*0.62} ${H*0.88} q 20 -8 40 0 t 40 0" stroke="${pal[1]}" stroke-width="1.2" fill="none"/><text x="${W*0.1}" y="${H*0.9}" font-size="11" fill="${pal[1]}" font-family="Georgia" font-style="italic">${p.edition?`3/${p.edition}`:''}</text>`;
+      break; }
+    case 'Jewellery': {
+      g += `<defs><linearGradient id="ag${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F2"/><stop offset=".45" stop-color="#A9AEB4"/><stop offset=".7" stop-color="#E2E4E6"/><stop offset="1" stop-color="#7C828A"/></linearGradient></defs>`;
+      g += `<rect width="${W}" height="${H}" fill="${pal[0]}"/>`;
+      if(/ring|band/i.test(p.title) || r()<0.5){
+        g += `<ellipse cx="200" cy="300" rx="110" ry="18" fill="#000" opacity=".12" filter="url(#soft)"/><ellipse cx="200" cy="205" rx="120" ry="110" fill="none" stroke="url(#ag${p.id})" stroke-width="34"/>`;
+        for(let i=0;i<18;i++){ const a=r()*Math.PI*2; g += `<circle cx="${200+Math.cos(a)*120}" cy="${205+Math.sin(a)*110}" r="${3+r()*4}" fill="#fff" opacity=".35"/>`; }
+      } else {
+        g += `<path d="M120 40 Q200 160 280 40" stroke="#9AA0A6" stroke-width="2" fill="none"/>`;
+        g += `<path d="M200 150 c 70 0 90 60 80 110 c -10 60 -60 90 -90 80 c -40 -10 -70 -60 -60 -110 c 8 -45 35 -80 70 -80z" fill="url(#ag${p.id})"/>`;
+      }
+      break; }
+    default: {
+      g += `<defs><clipPath id="wc${p.id}"><rect x="${W*0.18}" y="${H*0.06}" width="${W*0.64}" height="${H*0.88}" rx="18"/></clipPath></defs>`;
+      g += `<rect width="${W}" height="${H}" fill="${pal[0]}"/><rect x="${W*0.18}" y="${H*0.06}" width="${W*0.64}" height="${H*0.88}" rx="18" fill="#B8875A"/>`;
+      for(let i=0;i<22;i++){ const x=W*0.18 + i*(W*0.64/22) + r()*6; let d=`M${x} 0`; for(let y=0;y<=H;y+=H/8){ d += ` Q ${x + (r()*24-12)} ${y + H/16} ${x + (r()*10-5)} ${y + H/8}`; }
+        g += `<path d="${d}" stroke="#6B4429" stroke-width="${0.8+r()*1.6}" opacity="${0.25+r()*0.35}" fill="none" clip-path="url(#wc${p.id})"/>`; }
+      g += `<ellipse cx="${W*0.45+r()*W*0.1}" cy="${H*0.3+r()*H*0.4}" rx="10" ry="22" fill="#5A3822" opacity=".45" clip-path="url(#wc${p.id})"/>`;
+    }
+  }
+  g += `<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" xmlns="http://www.w3.org/2000/svg"><title>${esc(p.title)} by ${esc(p.maker)}</title><defs>${SHARED_DEFS}</defs>${g}</svg>`;
+}
+
+/* ---------- saved ---------- */
+const isSaved = id => S.saved.includes(id);
+function toggleSaved(id){
+  if(isSaved(id)) S.saved = S.saved.filter(x=>x!==id); else S.saved.push(id);
+  save(); renderCounts();
+  toast(isSaved(id) ? 'Saved. Find it under Saved.' : 'Removed from Saved');
+}
+const heart = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+
+/* ---------- bag ---------- */
+function bagCount(){ return S.bag.reduce((n,l)=>n+l.qty,0); }
+function bagLines(){ return S.bag.map(l=>({...l, p:piece(l.id)})).filter(l=>l.p); }
+function totals(){
+  const subtotal = bagLines().reduce((n,l)=>n + l.p.price*l.qty, 0);
+  const shipping = subtotal === 0 || subtotal >= FREE_SHIP_FROM ? 0 : SHIP_FLAT;
+  return {subtotal, shipping, total: subtotal + shipping};
+}
+function addToBag(id, qty=1){
+  const p = piece(id); if(!p) return;
+  const line = S.bag.find(l=>l.id===id);
+  const have = line ? line.qty : 0;
+  const allowed = Math.min(qty, p.stock - have);
+  if(allowed <= 0){ toast(p.stock<=0 ? 'This piece has sold.' : 'Every available one is already in your bag.'); return; }
+  if(line) line.qty += allowed; else S.bag.push({id, qty:allowed});
+  save(); renderBag(); openBag();
+}
+function setQty(id, qty){
+  const p = piece(id), line = S.bag.find(l=>l.id===id); if(!line) return;
+  line.qty = Math.max(0, Math.min(qty, p ? p.stock : 0));
+  if(line.qty===0) S.bag = S.bag.filter(l=>l.id!==id);
+  save(); renderBag();
+}
+let bagReturnFocus = null;
+function openBag(){ bagReturnFocus = document.activeElement; document.body.classList.add('bag-open'); setTimeout(()=>$('#bag .x')?.focus(), 60); }
+function closeBag(){ if(!document.body.classList.contains('bag-open')) return; document.body.classList.remove('bag-open'); bagReturnFocus?.focus?.(); }
+function renderCounts(){ $('#bagCount').textContent = bagCount(); $('#savedCount').textContent = S.saved.filter(piece).length; }
+function renderBag(){
+  renderCounts();
+  const lines = bagLines(), t = totals();
+  $('#bag').innerHTML = `
+    <header><h2>Your bag</h2><button class="x" data-action="close-bag">Close</button></header>
+    <div class="items">${lines.length ? lines.map(l=>`
+      <div class="line">
+        <a class="thumb" href="#/piece/${l.id}" data-action="close-bag">${art(l.p)}</a>
+        <div><h3>${esc(l.p.title)}</h3><small>${esc(l.p.maker)}</small>
+          ${l.p.stock>1 ? `<div class="qty"><button data-action="qty" data-id="${l.id}" data-d="-1" aria-label="One fewer">−</button><span>${l.qty}</span><button data-action="qty" data-id="${l.id}" data-d="1" aria-label="One more">+</button></div>` : `<small>One of a kind</small>`}
+          <div><button class="linkbtn note" style="margin-top:10px" data-action="remove" data-id="${l.id}">Remove</button></div>
+        </div>
+        <div class="amt">${money(l.p.price*l.qty)}</div>
+      </div>`).join('') : `<div class="empty"><h2>Your bag is empty</h2><p>Pieces you add wait here until you check out.</p><a class="btn ghost" href="#/" data-action="close-bag">Browse the collection</a></div>`}
+    </div>
+    ${lines.length ? `<footer>
+      <div class="sum"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+      <div class="sum"><span>Insured shipping</span><span>${t.shipping ? money(t.shipping) : 'Free'}</span></div>
+      ${t.shipping ? `<p class="note">Add ${money(FREE_SHIP_FROM - t.subtotal)} more for free shipping.</p>` : ''}
+      <div class="sum total"><span>Total</span><span>${money(t.total)}</span></div>
+      <p class="note">Inclusive of all taxes.${emiLine(t.total) ? ' ' + emiLine(t.total) + ' on cards.' : ''}</p>
+      <a class="btn wide" style="margin-top:20px" href="#/checkout" data-action="close-bag">Check out</a>
+    </footer>` : ''}`;
+}
+
+/* ---------- collection ---------- */
+const F = {q:'', medium:'All', sort:'new', hideSold:false, scale:false};
+function filtered(){
+  const q = F.q.trim().toLowerCase();
+  let list = S.pieces.filter(p =>
+    (F.medium==='All' || p.medium===F.medium) &&
+    (!F.hideSold || p.stock>0) &&
+    (!q || [p.title,p.maker,p.materials,p.medium].join(' ').toLowerCase().includes(q)));
+  const by = {new:(a,b)=>b.created-a.created, low:(a,b)=>a.price-b.price, high:(a,b)=>b.price-a.price, size:(a,b)=>(b.w*b.h)-(a.w*a.h)}[F.sort];
+  list.sort(by);
+  return list.sort((a,b)=>(b.stock>0)-(a.stock>0)); // available work leads, sold work follows
+}
+function card(p, k){
+  const sold = p.stock<=0;
+  const artW = k ? Math.max(6, p.w*k) : 0;
+  const style = k ? ` style="width:${Math.max(140, artW + 12)}px"` : '';
+  const fstyle = k ? ` style="width:${artW + 12}px"` : '';
+  const sub = sold ? '' : p.edition ? `Edition of ${p.edition}` : p.stock===1 ? 'One of a kind' : '';
+  return `<a class="card${sold?' sold':''}" href="#/piece/${p.id}"${style}>
+    <div class="mat"${fstyle}>${sold?'<span class="tag">Sold</span>':''}${art(p)}</div>
+    <div class="cap">
+      <h3>${esc(p.title)}</h3>
+      <p class="maker">${esc(p.maker)}</p>
+      <p class="price">${sold?'Sold':money(p.price)}${sub?`<span>${sub}</span>`:''}</p>
+    </div>
+  </a>`;
+}
+function renderGrid(){
+  const el = $('#grid'); if(!el) return;
+  const list = filtered();
+  $('#count').textContent = `Showing ${list.length} ${list.length===1?'piece':'pieces'}`;
+  $('#scaleNote').hidden = !F.scale || !list.length;
+  if(!list.length){ el.className=''; el.innerHTML = `<div class="empty"><h2>Nothing matches yet</h2><p>Try another medium or clear your search.</p><button class="btn ghost" data-action="clear-filters">Clear filters</button></div>`; return; }
+  el.className = F.scale ? 'wall' : 'grid';
+  el.innerHTML = list.map(p=>card(p, F.scale ? 4 : 0)).join('');
+}
+function featured(){
+  const avail = S.pieces.filter(p=>p.stock>0);
+  return avail.filter(p=>p.medium==='Painting').sort((a,b)=>b.price-a.price)[0] || avail.sort((a,b)=>b.price-a.price)[0];
+}
+let heroShown = false;
+function viewShop(){
+  const f = featured();
+  const makers = makerNames();
+  const first = !heroShown; heroShown = true;
+  return `
+  <section class="hero${first?' first':''}" aria-label="Piece of the week">
+    <div class="hero-inner">
+      <div>
+        <h1>Made by hand, <em>mostly once.</em></h1>
+        <p class="lede">Original paintings, pots, weaving, prints, silver and wood from ${makers.length} independent makers. Signed, certified and insured all the way to your door, anywhere in India.</p>
+        <div class="ctas"><a class="btn light" href="#collection" data-action="to-collection">Explore the collection</a><a class="btn outline-light" href="#/makers">Meet the makers</a></div>
+      </div>
+      ${f ? `<div class="hanging">
+        <a class="mat" href="#/piece/${f.id}">${art(f)}</a>
+        <div class="wall-label">
+          <p>Piece of the week</p>
+          <p class="t" style="margin-top:10px">${esc(f.title)}</p>
+          <p>${esc(f.maker)}, ${f.year||new Date(f.created).getFullYear()}</p>
+          <p>${esc(f.materials)}</p>
+          <p>${sizeText(f)}</p>
+          <p class="p">${money(f.price)}</p>
+          <a class="textlink" href="#/piece/${f.id}">View the piece</a>
+        </div>
+      </div>` : ''}
+    </div>
+  </section>
+
+  <section class="promises" aria-label="What comes with every piece">
+    <div><h3>Signed and certified</h3><p>Every piece arrives with a certificate of authenticity, signed by the person who made it.</p></div>
+    <div><h3>Insured delivery across India</h3><p>Packed by the maker and fully insured to any PIN code. Free on orders above ${money(FREE_SHIP_FROM - 1)}.</p></div>
+    <div><h3>No-cost EMI</h3><p>Spread pieces above ${money(EMI_FROM)} over ${EMI_MONTHS.join(' or ')} months on your credit card, with no added interest. Or pay by UPI.</p></div>
+  </section>
+
+  <div class="section-head" id="collection">
+    <h2>The collection</h2>
+    <p>Most work here is one of a kind. When a piece sells, we keep it on the wall so you can see what the maker does.</p>
+  </div>
+  <div class="toolbar" role="search">
+    <label class="sr" for="q">Search the collection</label>
+    <input id="q" class="search" type="search" placeholder="Search title, maker or material" value="${esc(F.q)}">
+    <div class="chips" role="group" aria-label="Medium">
+      ${['All',...MEDIUMS].map(m=>`<button class="chip" data-action="medium" data-m="${m}" aria-pressed="${F.medium===m}">${m==='All'?'All work':m}</button>`).join('')}
+    </div>
+    <div class="end">
+      <label><input type="checkbox" id="hideSold" ${F.hideSold?'checked':''}> Hide sold</label>
+      <label><input type="checkbox" id="scale" ${F.scale?'checked':''}> Show at true size</label>
+      <label for="sort" class="sr">Sort</label>
+      <select id="sort">
+        <option value="new" ${F.sort==='new'?'selected':''}>Newest</option>
+        <option value="low" ${F.sort==='low'?'selected':''}>Price, low to high</option>
+        <option value="high" ${F.sort==='high'?'selected':''}>Price, high to low</option>
+        <option value="size" ${F.sort==='size'?'selected':''}>Largest first</option>
+      </select>
+    </div>
+  </div>
+  <p class="result-count" id="count"></p>
+  <p class="scale-note" id="scaleNote" style="--k:4" hidden><span class="ruler" aria-hidden="true"></span>30 cm. Every piece is drawn at the same scale on one line, so you can compare real sizes.</p>
+  <div id="grid"></div>
+
+  <div class="section-head">
+    <h2>The makers</h2>
+    <p>Each one works alone or in a small studio, and packs every order themselves.</p>
+  </div>
+  ${makersList(makers)}`;
+}
+function makersList(names){
+  return `<div class="makers">${names.map(n=>{
+    const m = makerInfo(n), p = S.pieces.find(x=>x.maker===n && x.stock>0) || S.pieces.find(x=>x.maker===n);
+    return `<a class="maker-row" href="#/maker/${slug(n)}"><div class="mini">${art(p)}</div>
+      <div><h3>${esc(n)}</h3><p class="craft">${esc(m.craft)}${m.place?`, ${esc(m.place)}`:''}</p>${m.bio?`<p class="bio">${esc(m.bio)}</p>`:''}</div></a>`;
+  }).join('')}</div>`;
+}
+function viewMakers(){
+  return `<div class="section-head" style="margin-top:72px"><h1 style="font-size:clamp(52px,7vw,104px)">The makers</h1><p>${makerNames().length} independent makers. Every piece in the shop is made by hand by one of them.</p></div>${makersList(makerNames())}`;
+}
+function viewMaker(sl){
+  const n = makerBySlug(sl);
+  if(!n) return `<div class="empty"><h2>We couldn't find that maker</h2><a class="btn ghost" href="#/makers">See all makers</a></div>`;
+  const m = makerInfo(n), works = S.pieces.filter(p=>p.maker===n).sort((a,b)=>(b.stock>0)-(a.stock>0));
+  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/makers">Makers</a><span aria-hidden="true">/</span><span>${esc(n)}</span></nav>
+  <section class="maker-hero" style="padding-top:24px">
+    <div><h1>${esc(n)}</h1><p class="craft">${esc(m.craft)}${m.place?`, ${esc(m.place)}`:''}</p></div>
+    ${m.bio?`<p class="bio">${esc(m.bio)}</p>`:'<span></span>'}
+  </section>
+  <div class="grid">${works.map(p=>card(p)).join('')}</div>`;
+}
+
+/* ---------- piece page ---------- */
+function viewPiece(id){
+  const p = piece(id);
+  if(!p) return `<div class="empty"><h2>This piece is no longer listed</h2><a class="btn ghost" href="#/">Back to the collection</a></div>`;
+  const sold = p.stock<=0;
+  const inBag = S.bag.find(l=>l.id===p.id)?.qty || 0;
+  const more = S.pieces.filter(x=>x.maker===p.maker && x.id!==p.id).slice(0,4);
+  const m = makerInfo(p.maker);
+  return `
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Collection</a><span aria-hidden="true">/</span><span>${esc(p.medium)}</span><span aria-hidden="true">/</span><span>${esc(p.title)}</span></nav>
+  <div class="detail">
+    <div class="stage">
+      <button class="mat" ${matWidth(p,64,620)} data-action="zoom" data-id="${p.id}" aria-label="View ${esc(p.title)} larger">${art(p)}</button>
+      <span class="zoomhint" aria-hidden="true">Click to enlarge</span>
+    </div>
+    <div class="info">
+      <h1>${esc(p.title)}</h1>
+      <p class="by">by <a href="#/maker/${slug(p.maker)}">${esc(p.maker)}</a>${m.place?`, ${esc(m.place)}`:''}</p>
+      <div class="priceline"><span class="bigprice">${money(p.price)}</span><span class="avail">${availText(p)}</span></div>
+      <p class="note" style="margin-top:6px">Inclusive of all taxes${!sold && emiLine(p.price) ? `. ${emiLine(p.price)}` : ''}</p>
+      <div class="buy">
+        ${sold ? `<button class="btn" disabled>Sold</button>`
+          : inBag >= p.stock ? `<button class="btn ghost" data-action="open-bag">In your bag</button>`
+          : `<button class="btn" data-action="add" data-id="${p.id}">Add to bag</button>`}
+        <button class="btn ghost savebtn" data-action="save" data-id="${p.id}" aria-pressed="${isSaved(p.id)}" aria-label="${isSaved(p.id)?'Remove from Saved':'Save this piece'}">${heart}</button>
+      </div>
+      ${inBag && !sold && inBag < p.stock ? `<p class="note">${inBag} already in your bag</p>`:''}
+      <p class="story">${esc(p.story)}</p>
+      <dl class="specs">
+        <dt>Medium</dt><dd>${esc(p.medium)}</dd>
+        <dt>Materials</dt><dd>${esc(p.materials)}</dd>
+        <dt>Size</dt><dd>${sizeText(p)}</dd>
+        <dt>Made</dt><dd>${p.year || new Date(p.created).getFullYear()}</dd>
+        <dt>Availability</dt><dd>${availText(p)}</dd>
+      </dl>
+      <div class="assure">
+        <details><summary>Certificate of authenticity</summary><p>Signed and dated by ${esc(p.maker)}, with the title, materials and ${p.edition?'edition number':'date of making'}. It travels with the piece.</p></details>
+        <details><summary>Delivery and insurance</summary><p>Wrapped by hand in the maker's studio and dispatched within 5 working days. Delivered to any PIN code in India in 3 to 7 days, fully insured until it reaches you. ${money(SHIP_FLAT)}, or free on orders above ${money(FREE_SHIP_FROM - 1)}.</p></details>
+        <details><summary>Payment and EMI</summary><p>Pay by UPI or by debit or credit card. On orders of ${money(EMI_FROM)} or more, you can pay over ${EMI_MONTHS.join(' or ')} months on a credit card at no extra cost. Prices include GST, and a GST invoice comes with every order.</p></details>
+        <details><summary>Returns</summary><p>You have 14 days from delivery to return a piece in its original condition. We arrange the pickup and refund you in full.</p></details>
+      </div>
+    </div>
+  </div>
+  ${more.length ? `<div class="section-head"><h2>More from ${esc(p.maker)}</h2><a class="textlink" href="#/maker/${slug(p.maker)}">See all their work</a></div><div class="grid">${more.map(x=>card(x)).join('')}</div>`:''}`;
+}
+function openViewer(id){
+  const p = piece(id); if(!p) return;
+  const d = $('#viewer');
+  d.innerHTML = `<button class="close" data-action="close-viewer">Close</button><div class="viewer-inner" data-action="close-viewer"><div class="mat" ${matWidth(p,80,1100)}>${art(p)}</div></div>`;
+  d.showModal();
+}
+
+/* ---------- saved ---------- */
+function viewSaved(){
+  const list = S.saved.map(piece).filter(Boolean);
+  return `<div class="section-head" style="margin-top:72px"><h1 style="font-size:clamp(52px,7vw,104px)">Saved</h1><p>Pieces you're thinking about. One-of-a-kind work can sell at any time.</p></div>
+  ${list.length ? `<div class="grid">${list.map(p=>card(p)).join('')}</div>` : `<div class="empty"><h2>Nothing saved yet</h2><p>Use the heart on any piece to keep it here.</p><a class="btn ghost" href="#/">Browse the collection</a></div>`}`;
+}
+
+/* ---------- checkout ---------- */
+function steps(n){ return `<ol class="steps">${['Bag','Details and payment','Confirmation'].map((s,i)=>`<li${i===n?' aria-current="step"':''}>${s}</li>`).join('')}</ol>`; }
+function viewCheckout(){
+  const lines = bagLines();
+  if(!lines.length) return `<div class="empty" style="margin-top:72px"><h2>Your bag is empty</h2><p>Add a piece from the collection to check out.</p><a class="btn" href="#/">Browse the collection</a></div>`;
+  const t = totals();
+  const f = (id,label,cls='',type='text',extra='') => `<div class="field ${cls}"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${extra}><span class="err" id="${id}-err"></span></div>`;
+  return `${steps(1)}
+  <h1 class="page-title">Check out</h1>
+  <div class="checkout">
+    <form id="checkoutForm" novalidate>
+      <fieldset><legend>Contact</legend><div class="fields">
+        ${f('name','Full name','','text','autocomplete="name"')}
+        <div class="field half"><label for="phone">Mobile number</label><div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel-national" placeholder="98765 43210"></div><span class="err" id="phone-err"></span></div>
+        ${f('email','Email','half','email','autocomplete="email"')}
+        <p class="note" style="grid-column:span 6">The courier will call this number before delivery.</p>
+      </div></fieldset>
+      <fieldset><legend>Delivery address</legend><div class="fields">
+        ${f('address','Flat, house, building and street','','text','autocomplete="street-address"')}
+        ${f('landmark','Landmark (optional)','','text','placeholder="e.g. Opposite Lodhi Garden gate 1"')}
+        ${f('city','City','half','text','autocomplete="address-level2"')}
+        ${f('pin','PIN code','half','text','inputmode="numeric" maxlength="6" autocomplete="postal-code"')}
+        <div class="field"><label for="state">State or union territory</label><select id="state" name="state" autocomplete="address-level1"><option value="">Choose a state</option>${STATES.map(s=>`<option>${s}</option>`).join('')}</select><span class="err" id="state-err"></span></div>
+        <div class="field"><label for="notes">Note to the maker (optional)</label><textarea id="notes" name="notes" placeholder="Ring size, a gift message, or delivery instructions"></textarea></div>
+        <label class="check" style="grid-column:span 6"><input type="checkbox" name="gift" id="gift"> This is a gift. Hide prices on the packing slip.</label>
+      </div></fieldset>
+      ${paymentSection(t, f)}
+      <button class="btn wide" type="submit" id="placeBtn">Pay ${money(t.total)}</button>
+      <p class="note" style="margin-top:12px;text-align:center">Inclusive of all taxes. We'll email your receipt, and a GST invoice comes with the delivery.</p>
+    </form>
+    <aside class="panel sticky">
+      <h2>Your order</h2>
+      ${lines.map(l=>`<div class="line"><div class="thumb">${art(l.p)}</div><div><h3>${esc(l.p.title)}</h3><small>${esc(l.p.maker)}${l.qty>1?`, qty ${l.qty}`:''}</small></div><div class="amt">${money(l.p.price*l.qty)}</div></div>`).join('')}
+      <div style="margin-top:18px">
+        <div class="sum"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+        <div class="sum"><span>Insured shipping</span><span>${t.shipping?money(t.shipping):'Free'}</span></div>
+        <div class="sum" id="codRow" hidden><span>Pay-on-delivery fee</span><span>${money(COD_FEE)}</span></div>
+        <div class="sum total"><span>Total</span><span id="sumTotal">${money(t.total)}</span></div>
+        <p class="note">Inclusive of all taxes</p>
+      </div>
+      <p class="note" style="margin-top:18px">Each piece ships from its maker's studio with a signed certificate of authenticity.</p>
+    </aside>
+  </div>`;
+}
+/* ---------- payments (demo: every step is simulated, nothing is charged) ---------- */
+const UPI_APPS = ['Google Pay','PhonePe','Paytm','BHIM','Amazon Pay','CRED'];
+const POPULAR_BANKS = ['SBI','HDFC Bank','ICICI Bank','Axis Bank','Kotak Mahindra Bank','Bank of Baroda'];
+const OTHER_BANKS = ['AU Small Finance Bank','Bank of India','Canara Bank','Central Bank of India','Federal Bank','HSBC','IDBI Bank','IDFC FIRST Bank','Indian Bank','Indian Overseas Bank','IndusInd Bank','Karnataka Bank','Punjab National Bank','RBL Bank','South Indian Bank','Standard Chartered','UCO Bank','Union Bank of India','Yes Bank'];
+const WALLETS = ['Amazon Pay Balance','MobiKwik','Airtel Payments Bank'];
+const COD_LIMIT = 10000, COD_FEE = 49;
+const EMI_PLANS = [{m:3,rate:0},{m:6,rate:0},{m:9,rate:15},{m:12,rate:15}]; // rate = bank interest, % a year
+const PAY = {method:'upi'};
+const initials = s => s.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const maskPhone = p => '•••••• ' + String(p).slice(-4);
+const digits = n => Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+
+function emiFor(amount, plan){
+  if(!plan.rate) return Math.ceil(amount/plan.m);
+  const r = plan.rate/1200, k = Math.pow(1+r, plan.m);
+  return Math.ceil(amount*r*k/(k-1));
+}
+function cardBrand(num){
+  const n = num.replace(/\D/g,'');
+  if(/^3[47]/.test(n)) return {name:'Amex', len:[15], cvv:4, groups:[4,6,5]};
+  if(/^3(0[0-5]|[689])/.test(n)) return {name:'Diners Club', len:[14,16], cvv:3, groups:[4,6,4]};
+  if(/^(508[5-9]|60|65|81|82|353|356)/.test(n)) return {name:'RuPay', len:[16], cvv:3, groups:[4,4,4,4]};
+  if(/^4/.test(n)) return {name:'Visa', len:[13,16,19], cvv:3, groups:[4,4,4,4,3]};
+  if(/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(n)) return {name:'Mastercard', len:[16], cvv:3, groups:[4,4,4,4]};
+  return null;
+}
+function formatCard(num){
+  const n = num.replace(/\D/g,'').slice(0,19), b = cardBrand(n), g = b ? b.groups : [4,4,4,4,3];
+  let out = [], i = 0; for(const size of g){ if(i>=n.length) break; out.push(n.slice(i,i+size)); i += size; }
+  return out.join(' ');
+}
+const savedCard = id => S.savedCards.find(c=>c.id===id);
+
+function paymentSection(t, f){
+  PAY.method = 'upi';
+  const tab = (id,label,sub) => `<button type="button" role="tab" class="pay-tab" id="tab-${id}" data-action="paytab" data-m="${id}" aria-selected="${id==='upi'}" aria-controls="pp-${id}" tabindex="${id==='upi'?0:-1}"><strong>${label}</strong><small>${sub}</small></button>`;
+  const tile = (group, name, checked) => `<label class="tile"><input type="radio" name="${group}" value="${esc(name)}" ${checked?'checked':''}><span class="mono" aria-hidden="true">${initials(name)}</span><span>${esc(name)}</span></label>`;
+  const codOK = t.total <= COD_LIMIT;
+  const emiOK = t.total >= EMI_FROM;
+  return `
+  <fieldset><legend>Payment</legend>
+    <p class="demo">This is a demo shop. Every payment step is simulated and nothing is charged. Test card: 4242 4242 4242 4242. Test OTP: 123456.</p>
+    <div class="pay">
+      <div class="pay-tabs" role="tablist" aria-label="Payment method" aria-orientation="vertical">
+        ${tab('upi','UPI','Google Pay, PhonePe, QR')}
+        ${tab('card','Credit or debit card', emiOK ? 'Visa, Mastercard, RuPay, Amex. EMI available' : 'Visa, Mastercard, RuPay, Amex')}
+        ${tab('netbanking','Net banking','All major Indian banks')}
+        ${tab('wallet','Wallets','Amazon Pay, MobiKwik')}
+        ${tab('cod','Pay on delivery', codOK ? 'Cash or UPI at your door' : `Orders up to ${money(COD_LIMIT)}`)}
+      </div>
+
+      <div class="pay-panel" id="pp-upi" role="tabpanel" aria-labelledby="tab-upi">
+        <label class="mode"><input type="radio" name="upimode" value="app" checked><span><strong>Pay with a UPI app</strong><small>Approve with your UPI PIN in the app</small></span></label>
+        <div class="mode-body" data-mode="app"><div class="tiles">${UPI_APPS.map((a,i)=>tile('upiapp',a,i===0)).join('')}</div></div>
+        <label class="mode"><input type="radio" name="upimode" value="qr"><span><strong>Scan a QR code</strong><small>Scan with any UPI app on your phone</small></span></label>
+        <div class="mode-body" data-mode="qr" hidden><p class="note">We'll show a QR code for the exact amount. It stays valid for 5 minutes.</p></div>
+        <label class="mode"><input type="radio" name="upimode" value="id"><span><strong>Enter a UPI ID</strong><small>We send a request to your UPI app</small></span></label>
+        <div class="mode-body" data-mode="id" hidden>
+          <div class="field"><label for="upi">UPI ID</label><div class="inline"><input id="upi" name="upi" type="text" placeholder="yourname@okaxis" autocapitalize="off" spellcheck="false"><button type="button" class="btn ghost small" data-action="verify-upi">Verify</button></div><span class="err" id="upi-err"></span><span class="okmsg" id="upi-ok"></span></div>
+        </div>
+      </div>
+
+      <div class="pay-panel" id="pp-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+        ${S.savedCards.length ? `<div class="saved-cards" role="radiogroup" aria-label="Saved cards">
+          ${S.savedCards.map((c,i)=>`<label class="mode"><input type="radio" name="cardsel" value="${c.id}" ${i===0?'checked':''}><span><strong>${esc(c.brand)} •••• ${esc(c.last4)}</strong><small>${c.type==='credit'?'Credit':'Debit'} card, ${esc(c.name)}, expires ${esc(c.exp)}</small></span><button type="button" class="linkbtn note" data-action="forget-card" data-id="${c.id}">Remove</button></label>`).join('')}
+          <label class="mode"><input type="radio" name="cardsel" value="new"><span><strong>Use a new card</strong></span></label>
+        </div>
+        <div class="fields" id="savedCvvWrap">${f('scvv','CVV for the selected card','third','password','inputmode="numeric" maxlength="4" autocomplete="cc-csc"')}</div>` : `<input type="hidden" name="cardsel" value="new">`}
+        <div class="fields" id="newCard" ${S.savedCards.length?'hidden':''}>
+          <div class="field"><label for="card">Card number</label><div class="cardnum"><input id="card" name="card" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"><span class="brandbadge" id="cardBrand" aria-live="polite"></span></div><span class="err" id="card-err"></span></div>
+          ${f('ccname','Name on card','','text','autocomplete="cc-name"')}
+          ${f('exp','Expiry','half','text','placeholder="MM/YY" inputmode="numeric" maxlength="5" autocomplete="cc-exp"')}
+          ${f('cvc','CVV','half','password','inputmode="numeric" maxlength="4" autocomplete="cc-csc"')}
+          <div class="field"><span class="flabel">Card type</span><div class="seg"><label><input type="radio" name="ctype" value="credit" checked> Credit card</label><label><input type="radio" name="ctype" value="debit"> Debit card</label></div></div>
+          <label class="check" style="grid-column:span 6"><input type="checkbox" name="savecard"> Save this card for faster checkout</label>
+          <p class="note" style="grid-column:span 6;margin-top:-10px">Saved as a secure token, as RBI rules require. We never store your full card number or CVV.</p>
+        </div>
+        ${emiOK ? `<div class="fields" id="emiField"><div class="field"><label for="emi">Pay in full or in EMIs (credit cards)</label><select id="emi" name="emi">
+          <option value="0">Pay ${money(t.total)} in full</option>
+          ${EMI_PLANS.map(p=>`<option value="${p.m}">${money(emiFor(t.total,p))}/month for ${p.m} months, ${p.rate?`${p.rate}% a year bank interest`:'no-cost EMI'}</option>`).join('')}
+        </select></div></div>` : ''}
+        <p class="note">You'll confirm the payment with a one-time password from your bank.</p>
+      </div>
+
+      <div class="pay-panel" id="pp-netbanking" role="tabpanel" aria-labelledby="tab-netbanking" hidden>
+        <div class="field"><span class="flabel">Popular banks</span><div class="tiles">${POPULAR_BANKS.map(b=>tile('bank',b,false)).join('')}</div>
+          <label for="otherbank" class="sr">Other banks</label>
+          <select id="otherbank" name="otherbank" class="otherbank"><option value="">Choose another bank</option>${OTHER_BANKS.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+          <span class="err" id="bank-err"></span></div>
+        <p class="note">You'll log in on your bank's website to approve the payment, then come back here.</p>
+      </div>
+
+      <div class="pay-panel" id="pp-wallet" role="tabpanel" aria-labelledby="tab-wallet" hidden>
+        <div class="field"><span class="flabel">Choose a wallet</span><div class="tiles">${WALLETS.map(w=>tile('wallet',w,false)).join('')}</div><span class="err" id="wallet-err"></span></div>
+        <p class="note">You'll confirm with an OTP sent to the mobile number linked to your wallet.</p>
+      </div>
+
+      <div class="pay-panel" id="pp-cod" role="tabpanel" aria-labelledby="tab-cod" hidden>
+        ${codOK ? `<p>Pay in cash or by UPI when your order arrives. The courier carries a QR code for UPI.</p>
+          <p class="note" style="margin-top:10px">A ${money(COD_FEE)} handling fee applies. The maker confirms pay-on-delivery orders by phone before packing.</p>`
+        : `<p>Pay on delivery is available for orders up to ${money(COD_LIMIT)}, because the courier can't carry more for insured art.</p><p class="note" style="margin-top:10px">For this order, choose UPI, card, net banking or a wallet.</p>`}
+      </div>
+    </div>
+  </fieldset>`;
+}
+function updatePayUI(){
+  const form = $('#checkoutForm'); if(!form) return;
+  const m = PAY.method, t = totals();
+  form.querySelectorAll('.pay-tab').forEach(b=>{ const on = b.dataset.m===m; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  form.querySelectorAll('.pay-panel').forEach(p=>p.hidden = p.id!=='pp-'+m);
+  const upimode = form.querySelector('[name=upimode]:checked').value;
+  form.querySelectorAll('#pp-upi .mode-body').forEach(b=>b.hidden = b.dataset.mode!==upimode);
+  const sel = form.querySelector('[name=cardsel]:checked, input[type=hidden][name=cardsel]').value;
+  $('#newCard').hidden = sel!=='new';
+  if($('#savedCvvWrap')) $('#savedCvvWrap').hidden = sel==='new';
+  const credit = sel==='new' ? form.querySelector('[name=ctype]:checked').value==='credit' : savedCard(sel)?.type==='credit';
+  if($('#emiField')) { $('#emiField').hidden = !credit; if(!credit) $('#emi').value = '0'; }
+  const cod = m==='cod', codOK = t.total <= COD_LIMIT, total = t.total + (cod && codOK ? COD_FEE : 0);
+  $('#codRow').hidden = !(cod && codOK);
+  $('#sumTotal').textContent = money(total);
+  const btn = $('#placeBtn'); btn.disabled = false;
+  const pick = n => form.querySelector(`[name=${n}]:checked`)?.value;
+  if(m==='upi') btn.textContent = upimode==='app' ? `Pay ${money(total)} with ${pick('upiapp')}` : upimode==='qr' ? `Show QR code for ${money(total)}` : `Send payment request for ${money(total)}`;
+  else if(m==='card'){ const plan = EMI_PLANS.find(p=>p.m===+($('#emi')?.value||0)); btn.textContent = plan ? `Pay ${money(emiFor(total,plan))}/month for ${plan.m} months` : `Pay ${money(total)}`; }
+  else if(m==='netbanking'){ const b = pick('bank') || $('#otherbank').value; btn.textContent = b ? `Continue to ${b}` : `Pay ${money(total)} by net banking`; }
+  else if(m==='wallet'){ const w = pick('wallet'); btn.textContent = w ? `Pay ${money(total)} with ${w}` : `Pay ${money(total)} from a wallet`; }
+  else { btn.textContent = codOK ? `Place order, pay ${money(total)} on delivery` : 'Not available for this order'; btn.disabled = !codOK; }
+}
+
+/* approval flows, shown in a dialog over the checkout */
+let flow = null;
+function clearFlowTimers(){ if(flow){ flow.timers.forEach(id=>{clearInterval(id); clearTimeout(id);}); flow.timers = []; } }
+function payDialog(html){
+  const d = $('#payflow');
+  d.innerHTML = `<div class="pf-head"><span>Two Hands</span><span>${money(flow.amount)}</span></div>${html}`;
+  if(!d.open) d.showModal();
+  (d.querySelector('[autofocus]') || d.querySelector('h2'))?.focus();
+}
+const demoBar = () => `<div class="pf-demo"><span>Demo controls:</span><button class="linkbtn" data-action="pf-approve">Simulate approval</button><button class="linkbtn" data-action="pf-decline">Simulate decline</button></div>`;
+const cancelLink = () => `<button class="linkbtn pf-cancel" data-action="pf-cancel">Cancel payment</button>`;
+function countdown(secs, onEnd){
+  let s = secs;
+  const tick = () => { const el = $('#pfTimer'); if(el) el.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; if(s-- <= 0){ clearFlowTimers(); onEnd(); } };
+  tick(); flow.timers.push(setInterval(tick, 1000));
+}
+function processing(msg, next, delay=1300){
+  clearFlowTimers();
+  payDialog(`<div class="pf-body"><div class="spinner" aria-hidden="true"></div><h2 tabindex="-1">${msg}</h2><p class="note">Don't close or refresh this page.</p></div>`);
+  flow.timers.push(setTimeout(next, delay));
+}
+function fakeQR(seed){
+  // A drawn stand-in: three finder squares and seeded modules. Deliberately not a scannable code.
+  const r = rng(seed), N = 29, c = 8; let cells = '';
+  const finder = (x,y) => `<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#18223D"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#18223D"/>`;
+  const inFinder = (x,y) => (x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!inFinder(x,y) && r()<0.47) cells += `<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}"/>`;
+  return `<svg viewBox="-16 -16 ${N*c+32} ${N*c+32}" role="img" aria-label="Demo QR code"><rect x="-16" y="-16" width="${N*c+32}" height="${N*c+32}" fill="#fff"/><g fill="#18223D">${cells}</g>${finder(0,0)}${finder(N-7,0)}${finder(0,N-7)}</svg>`;
+}
+function startPayment(v, pay, amount){
+  flow = {v, pay, amount, timers:[], tries:0};
+  runFlow();
+}
+function runFlow(){
+  clearFlowTimers();
+  const {pay, amount, v} = flow;
+  if(pay.flow==='app'){
+    payDialog(`<div class="pf-body"><div class="mono big" aria-hidden="true">${initials(pay.via)}</div><h2 tabindex="-1">Approve in ${esc(pay.via)}</h2>
+      <p>We've sent a request for ${money(amount)} to ${esc(pay.via)} on +91 ${maskPhone(v.phone)}. Open the app and enter your UPI PIN to approve.</p>
+      <p class="note">Waiting for approval. The request expires in <strong id="pfTimer"></strong>.</p></div>${demoBar()}${cancelLink()}`);
+    countdown(300, ()=>payFailed('The request expired before it was approved.'));
+  } else if(pay.flow==='collect'){
+    payDialog(`<div class="pf-body"><div class="spinner" aria-hidden="true"></div><h2 tabindex="-1">Approve the request in your UPI app</h2>
+      <p>We've sent a request for ${money(amount)} to <strong>${esc(pay.via)}</strong>. Open the UPI app linked to it, check the amount, and enter your UPI PIN.</p>
+      <p class="note">The request expires in <strong id="pfTimer"></strong>.</p></div>${demoBar()}${cancelLink()}`);
+    countdown(300, ()=>payFailed('The request expired before it was approved.'));
+  } else if(pay.flow==='qr'){
+    payDialog(`<div class="pf-body"><h2 tabindex="-1">Scan to pay ${money(amount)}</h2>
+      <div class="qr">${fakeQR(String(amount)+Date.now())}</div>
+      <p>Open Google Pay, PhonePe, Paytm, BHIM or any UPI app and scan this code.</p>
+      <p class="note">Waiting for payment. The code expires in <strong id="pfTimer"></strong>.</p>
+      <p class="pf-demo-note">This is a drawn demo code and can't be scanned. In the live shop, the payment gateway supplies a real one.</p></div>${demoBar()}${cancelLink()}`);
+    countdown(300, ()=>payFailed('The QR code expired before a payment arrived.'));
+  } else if(pay.flow==='otp'){
+    processing(`Contacting ${esc(pay.issuer)}…`, ()=>otpStep());
+  } else if(pay.flow==='bank'){
+    processing(`Taking you to ${esc(pay.via)}…`, bankStep);
+  }
+}
+function otpStep(err=''){
+  clearFlowTimers();
+  const {pay, amount, v} = flow;
+  payDialog(`<div class="pf-body left"><p class="pf-issuer">${esc(pay.issuer)} secure verification</p><h2 tabindex="-1">Enter the OTP</h2>
+    <p>We've sent a 6-digit code to +91 ${maskPhone(v.phone)} for a payment of ${money(amount)} to Two Hands${pay.emi?`, on a ${pay.emi.m}-month EMI of ${money(pay.emi.monthly)}/month`:''}.</p>
+    <form id="otpForm" novalidate><label for="otp" class="flabel">One-time password</label><input id="otp" class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" autofocus>
+    <p class="err" id="otpErr" role="alert">${err}</p><button class="btn wide" type="submit">Verify and pay</button></form>
+    <p class="note" id="resend" style="margin-top:12px">Resend OTP in <span id="pfTimer"></span></p>
+    <p class="pf-demo-note">Demo OTP: 123456. Any other code is rejected.</p></div>${cancelLink()}`);
+  countdown(30, ()=>{ const r = $('#resend'); if(r) r.innerHTML = `Didn't get it? <button class="linkbtn" data-action="pf-resend">Resend OTP</button>`; });
+}
+function bankStep(){
+  clearFlowTimers();
+  const {pay, amount} = flow;
+  payDialog(`<div class="pf-body left bankpage"><p class="pf-issuer">${esc(pay.via)} NetBanking <span class="pill out">Demo page</span></p>
+    <h2 tabindex="-1">Log in to approve ${money(amount)}</h2>
+    <p class="note">In the live shop this is your bank's own website. This is a demo, so don't enter your real Customer ID or password. Anything you type here is discarded.</p>
+    <form id="bankForm" novalidate autocomplete="off">
+      <div class="field"><label for="bankUser">Customer ID or user ID</label><input id="bankUser" autocomplete="off" autofocus></div>
+      <div class="field"><label for="bankPass">Password</label><input id="bankPass" type="password" autocomplete="new-password"></div>
+      <p class="err" id="bankErr" role="alert"></p>
+      <button class="btn wide" type="submit">Log in and pay ${money(amount)}</button>
+    </form>
+    <div class="pf-demo"><span>Demo controls:</span><button class="linkbtn" data-action="pf-decline">Simulate decline</button></div></div>${cancelLink()}`);
+}
+function payFailed(reason){
+  clearFlowTimers();
+  payDialog(`<div class="pf-body"><div class="mark fail" aria-hidden="true">!</div><h2 tabindex="-1">Payment didn't go through</h2>
+    <p>${reason} No money has been taken. If your account was debited, it's refunded automatically within 5 to 7 working days.</p>
+    <div class="pf-actions"><button class="btn" data-action="pf-retry">Try again</button><button class="btn ghost" data-action="pf-cancel">Choose another method</button></div></div>`);
+}
+function paySucceeded(){
+  clearFlowTimers();
+  const {v, pay, amount} = flow;
+  // Another buyer may have taken the last piece while this payment was being approved.
+  // Don't place a short order: tell the buyer plainly, and say what happens to their money.
+  const gone = bagLines().filter(l => l.qty > l.p.stock);
+  if(gone.length){
+    gone.forEach(l => setQty(l.id, l.p.stock));
+    payDialog(`<div class="pf-body"><div class="mark fail" aria-hidden="true">!</div><h2 tabindex="-1">${gone.length===1 ? `${esc(gone[0].p.title)} sold while you were paying` : 'Some pieces sold while you were paying'}</h2>
+      <p>We haven't placed your order, and the payment of ${money(amount)} is cancelled. If money already left your account, it's refunded in full within 5 to 7 working days.</p>
+      <p class="note">Your bag has been updated with what's still available.</p>
+      <div class="pf-actions"><button class="btn" data-action="pf-close-checkout">Back to checkout</button></div></div>`);
+    flow = null;
+    return;
+  }
+  const ref = pay.method==='UPI' ? 'UTR ' + digits(12) : 'Bank ref ' + digits(12);
+  $('#payflow').close(); flow = null;
+  placeOrder(v, {...pay, ref, status:'Paid'});
+}
+function cancelPayment(msg='Payment cancelled. Nothing was charged.'){
+  clearFlowTimers(); flow = null;
+  const d = $('#payflow'); if(d.open) d.close();
+  toast(msg); $('#placeBtn')?.focus();
+}
+function luhn(n){ let s=0, alt=false; for(let i=n.length-1;i>=0;i--){ let d=+n[i]; if(alt){d*=2; if(d>9)d-=9;} s+=d; alt=!alt; } return s%10===0; }
+function showErrors(form, errs){
+  form.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));
+  form.querySelectorAll('.err').forEach(e=>e.textContent='');
+  form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+  const target = k => form.querySelector('#'+k) || form.querySelector(`[name="${k}"]`);
+  for(const [k,msg] of Object.entries(errs)){
+    const input = target(k);
+    input.closest('.field').classList.add('invalid');
+    input.setAttribute('aria-invalid','true');
+    input.setAttribute('aria-describedby', k+'-err');
+    form.querySelector('#'+k+'-err').textContent = msg;
+  }
+  const first = Object.keys(errs)[0];
+  if(first) target(first).focus();
+  return !first;
+}
+function validateCheckout(form){
+  const v = Object.fromEntries(new FormData(form).entries());
+  const errs = {};
+  if(!v.name.trim()) errs.name = 'Enter your full name.';
+  const phone = v.phone.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+  if(!/^[6-9]\d{9}$/.test(phone)) errs.phone = 'Enter a 10-digit Indian mobile number.';
+  if(!/^\S+@\S+\.\S+$/.test(v.email.trim())) errs.email = 'Enter an email address like name@example.com.';
+  if(!v.address.trim()) errs.address = 'Enter your flat or house number and street.';
+  if(!v.city.trim()) errs.city = 'Enter a city.';
+  if(!/^[1-9]\d{5}$/.test(v.pin.trim())) errs.pin = 'Enter a 6-digit PIN code.';
+  if(!v.state) errs.state = 'Choose a state or union territory.';
+  const pay = validatePayment(v, errs);
+  return showErrors(form, errs) ? {v:{...v, phone}, pay} : null;
+}
+const UPI_RE = /^[\w.\-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/;
+function validatePayment(v, errs){
+  const total = totals().total;
+  switch(PAY.method){
+    case 'upi':
+      if(v.upimode==='app') return {method:'UPI', via:v.upiapp, flow:'app'};
+      if(v.upimode==='qr') return {method:'UPI', via:'QR code', flow:'qr'};
+      if(!UPI_RE.test(v.upi.trim())) errs.upi = 'Enter a UPI ID like yourname@okaxis.';
+      return {method:'UPI', via:v.upi.trim(), flow:'collect'};
+    case 'card': {
+      let card, issuerBrand;
+      const plan = EMI_PLANS.find(p=>p.m===+(v.emi||0));
+      if(v.cardsel==='new'){
+        const n = v.card.replace(/\D/g,''), b = cardBrand(n);
+        if(!b) errs.card = 'We accept Visa, Mastercard, RuPay, Amex and Diners Club. Check the card number.';
+        else if(!b.len.includes(n.length) || !luhn(n)) errs.card = 'Check the card number. It looks incomplete or mistyped.';
+        if(!v.ccname.trim()) errs.ccname = 'Enter the name as it appears on the card.';
+        const m = v.exp.match(/^(\d{2})\s*\/\s*(\d{2})$/);
+        if(!m || +m[1]<1 || +m[1]>12) errs.exp = 'Use the format MM/YY.';
+        else if(new Date(2000 + +m[2], +m[1], 1) <= new Date()) errs.exp = 'This card has expired.';
+        const cvvLen = b ? b.cvv : 3;
+        if(!new RegExp(`^\\d{${cvvLen}}$`).test(v.cvc.trim())) errs.cvc = `Enter the ${cvvLen}-digit CVV ${cvvLen===4?'on the front':'on the back'} of the card.`;
+        card = {brand: b?.name || 'Card', last4: n.slice(-4), type: v.ctype, name: v.ccname.trim(), exp: v.exp.trim()};
+      } else {
+        card = savedCard(v.cardsel);
+        if(!/^\d{3,4}$/.test((v.scvv||'').trim())) errs.scvv = 'Enter the CVV for this card.';
+      }
+      issuerBrand = card.brand;
+      const emi = plan && card.type==='credit' ? {m:plan.m, rate:plan.rate, monthly:emiFor(total,plan)} : null;
+      return {method: card.type==='credit' ? 'Credit card' : 'Debit card', via:`${card.brand} •••• ${card.last4}`, flow:'otp',
+        issuer: `${issuerBrand} card`, emi, save: v.cardsel==='new' && v.savecard ? card : null};
+    }
+    case 'netbanking': {
+      const bank = v.bank || v.otherbank;
+      if(!bank) errs.bank = 'Choose your bank.';
+      return {method:'Net banking', via:bank, flow:'bank'};
+    }
+    case 'wallet':
+      if(!v.wallet) errs.wallet = 'Choose a wallet.';
+      return {method:'Wallet', via:v.wallet, flow:'otp', issuer:v.wallet};
+    default:
+      return {method:'Pay on delivery', via:'Cash or UPI', flow:'cod'};
+  }
+}
+function stockProblem(){
+  for(const l of bagLines()){ if(l.qty > l.p.stock){ toast(`Only ${l.p.stock} of "${l.p.title}" left. Your bag has been updated.`); setQty(l.id, l.p.stock); render(); return true; } }
+  return false;
+}
+function payText(p){
+  if(p.flow==='cod') return 'Pay on delivery, cash or UPI';
+  let s = `${p.method}, ${p.via}`;
+  if(p.emi) s += `, ${p.emi.m}-month ${p.emi.rate ? 'EMI' : 'no-cost EMI'} of ${money(p.emi.monthly)}/month`;
+  return s;
+}
+function placeOrder(v, payment){
+  if(!bagLines().length || stockProblem()) return;
+  const t = totals();
+  const codFee = payment.flow==='cod' ? COD_FEE : 0;
+  const {save: cardToSave, ...pay} = payment;
+  const order = {
+    id: 'TH-' + Date.now().toString(36).toUpperCase().slice(-6), date: Date.now(),
+    items: bagLines().map(l=>({id:l.id,title:l.p.title,maker:l.p.maker,price:l.p.price,qty:l.qty})), ...t, codFee, total: t.total + codFee,
+    customer: {name:v.name.trim(),phone:v.phone,email:v.email.trim(),address:v.address.trim(),landmark:v.landmark.trim(),city:v.city.trim(),pin:v.pin.trim(),state:v.state,notes:v.notes.trim(),gift:!!v.gift},
+    payment: pay, pay: payText(pay), status: 'New'
+  };
+  if(cardToSave && !S.savedCards.some(c=>c.brand===cardToSave.brand && c.last4===cardToSave.last4)) S.savedCards.push({...cardToSave, id:'c'+uid()});
+  order.items.forEach(i=>{ piece(i.id).stock -= i.qty; });
+  S.orders.unshift(order); S.bag = [];
+  save(); renderBag();
+  queueOrderEmails(order);
+  location.hash = '#/order/' + order.id;
+}
+function viewOrder(id){
+  const o = S.orders.find(o=>o.id===id);
+  if(!o) return `<div class="empty"><h2>We couldn't find that order</h2><a class="btn ghost" href="#/">Back to the collection</a></div>`;
+  return `${steps(2)}<div class="confirm">
+    <h1>Thank you, ${esc(o.customer.name.split(' ')[0])}.</h1>
+    <p>Order ${o.id} is with the ${o.items.length>1?'makers':'maker'} now, and you'll hear from us again when it ships.</p>
+    <p class="receipt-status" id="receiptStatus" aria-live="polite">${receiptStatusText(o)}</p>
+    <div class="panel">
+      ${o.items.map(i=>`<div class="sum"><span>${esc(i.title)}, ${esc(i.maker)}${i.qty>1?` × ${i.qty}`:''}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}
+      <div class="sum"><span>Insured shipping</span><span>${o.shipping?money(o.shipping):'Free'}</span></div>
+      ${o.codFee?`<div class="sum"><span>Pay-on-delivery fee</span><span>${money(o.codFee)}</span></div>`:''}
+      <div class="sum total"><span>${o.payment?.status==='Paid'?'Total paid':'Total to pay on delivery'}</span><span>${money(o.total)}</span></div>
+      <p class="note">Inclusive of all taxes.</p>
+      <dl class="specs" style="margin-top:16px;grid-template-columns:110px 1fr">
+        <dt>Payment</dt><dd>${esc(o.pay)}</dd>
+        ${o.payment?.ref?`<dt>Reference</dt><dd>${esc(o.payment.ref)}</dd>`:''}
+        <dt>Status</dt><dd>${o.payment?.status==='Paid' ? 'Paid' : `Pay ${money(o.total)} in cash or by UPI when it arrives. The maker will call to confirm before packing.`}</dd>
+      </dl>
+      <p class="note" style="margin-top:16px">Delivering to ${esc(o.customer.address)}${o.customer.landmark?`, ${esc(o.customer.landmark)}`:''}, ${esc(o.customer.city)}, ${esc(o.customer.state)} ${esc(o.customer.pin)}. The courier will call +91 ${esc(o.customer.phone.replace(/(\d{5})(\d{5})/,'$1 $2'))} before delivery.</p>
+    </div>
+    <a class="btn" href="#/">Keep browsing</a>
+  </div>`;
+}
+
+/* ---------- order emails ----------
+   Sent through serve.ps1 (POST /api/send-email), which relays to the SMTP account in smtp.json.
+   Every email is kept in S.outbox so the seller can preview it and resend it. */
+const OUTBOX_LIMIT = 60;
+const EC = {bg:'#EEEFEA', paper:'#FBFBF8', ink:'#18223D', room:'#1B2540', muted:'#5E6679', line:'#D2D5CC', ochre:'#C4922B'};
+const mailFirstName = o => o.customer.name.trim().split(/\s+/)[0];
+const mailAddress = c => [c.address, c.landmark, `${c.city}, ${c.state} ${c.pin}`].filter(Boolean);
+const isPaid = o => o.payment?.status === 'Paid';
+
+function emailShell(preheader, inner){
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Hands</title></head>
+<body style="margin:0;padding:0;background:${EC.bg}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${EC.bg}"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${EC.paper};font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:${EC.ink}">
+<tr><td style="background:${EC.room};padding:22px 32px;font-family:Georgia,'Times New Roman',serif;font-size:24px;color:${EC.paper}">Two Hands</td></tr>
+<tr><td style="padding:32px 32px 8px">${inner}</td></tr>
+<tr><td style="padding:20px 32px 28px;border-top:1px solid ${EC.line};font-size:12px;line-height:1.6;color:${EC.muted}">Two Hands sells original work, made by hand by independent makers across India. All prices include GST.<br>Questions about your order? Reply to this email.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+const eH1 = s => `<h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:30px;line-height:1.15;color:${EC.ink}">${s}</h1>`;
+const eH2 = s => `<h2 style="margin:30px 0 10px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:20px;color:${EC.ink}">${s}</h2>`;
+const eP = (s, muted) => `<p style="margin:0 0 12px;${muted?`color:${EC.muted};font-size:14px`:''}">${s}</p>`;
+const eRow = (l, r, strong) => `<tr><td style="padding:9px 0;border-bottom:1px solid ${EC.line};${strong?'font-weight:bold;font-size:17px':''}">${l}</td><td align="right" style="padding:9px 0;border-bottom:1px solid ${EC.line};white-space:nowrap;${strong?'font-weight:bold;font-size:17px':''}">${r}</td></tr>`;
+const eTable = rows => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${EC.line}">${rows}</table>`;
+const eBox = s => `<div style="background:${EC.bg};padding:16px 18px;margin:8px 0 4px">${s}</div>`;
+
+function orderMoneyRows(o){
+  return o.items.map(i=>eRow(`${esc(i.title)}<br><span style="color:${EC.muted};font-size:13px">${esc(i.maker)}${i.qty>1?`, qty ${i.qty}`:''}</span>`, money(i.price*i.qty))).join('')
+    + eRow('Insured shipping', o.shipping ? money(o.shipping) : 'Free')
+    + (o.codFee ? eRow('Pay-on-delivery fee', money(o.codFee)) : '')
+    + eRow(isPaid(o) ? 'Total paid' : 'Total to pay on delivery', money(o.total), true);
+}
+function buyerEmail(o){
+  const c = o.customer, makers = [...new Set(o.items.map(i=>i.maker))];
+  const who = makers.length > 1 ? 'The makers' : esc(makers[0]);
+  const subject = `Your Two Hands order ${o.id} is confirmed`;
+  const html = emailShell(`Thank you, ${mailFirstName(o)}. ${who} will pack your order by hand and dispatch it within 5 working days.`, `
+    ${eH1(`Thank you, ${esc(mailFirstName(o))}.`)}
+    ${eP(`Your order <strong>${o.id}</strong> is confirmed. ${who} will pack it by hand and dispatch it within 5 working days. We'll email you again when it ships.`)}
+    ${eH2('Your order')}
+    ${eTable(orderMoneyRows(o))}
+    ${eP('Inclusive of all taxes. A GST invoice comes with the delivery.', true)}
+    ${eH2('Payment')}
+    ${eBox(`${esc(o.pay)}${o.payment?.ref?`<br><span style="color:${EC.muted};font-size:13px">${esc(o.payment.ref)}</span>`:''}<br>${isPaid(o) ? `<strong>Paid on ${new Date(o.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</strong>` : `<strong>Please keep ${money(o.total)} ready in cash, or pay by UPI when it arrives.</strong> The maker will call you to confirm before packing.`}`)}
+    ${eH2('Delivering to')}
+    ${eBox(`${esc(c.name)}<br>${mailAddress(c).map(esc).join('<br>')}<br>+91 ${esc(c.phone)}`)}
+    ${c.notes ? eP(`<span style="color:${EC.muted}">Your note to the maker:</span> ${esc(c.notes)}`) : ''}
+    ${eH2('What happens next')}
+    ${eP('Each piece is wrapped by its maker and comes with a certificate of authenticity, signed and dated.')}
+    ${eP('Delivery takes 3 to 7 days after dispatch and is fully insured until it reaches you. The courier will call before arriving.')}
+    ${eP('If it isn\'t right, you have 14 days from delivery to return it for a full refund. Just reply to this email.')}
+    `);
+  const text = [
+    `Thank you, ${mailFirstName(o)}.`, '',
+    `Your order ${o.id} is confirmed. ${makers.length>1?'The makers':makers[0]} will pack it by hand and dispatch it within 5 working days.`, '',
+    'YOUR ORDER',
+    ...o.items.map(i=>`- ${i.title}, ${i.maker}${i.qty>1?` x ${i.qty}`:''}: ${money(i.price*i.qty)}`),
+    `Insured shipping: ${o.shipping?money(o.shipping):'Free'}`,
+    ...(o.codFee ? [`Pay-on-delivery fee: ${money(o.codFee)}`] : []),
+    `${isPaid(o)?'Total paid':'Total to pay on delivery'}: ${money(o.total)} (inclusive of all taxes)`, '',
+    `PAYMENT: ${o.pay}${o.payment?.ref?` (${o.payment.ref})`:''}`, '',
+    'DELIVERING TO', c.name, ...mailAddress(c), `+91 ${c.phone}`, '',
+    'Every piece comes with a signed certificate of authenticity. Delivery is insured. Returns are accepted within 14 days of delivery.',
+    'Questions? Reply to this email.'
+  ].join('\n');
+  return {subject, html, text};
+}
+function sellerEmail(o){
+  const c = o.customer, n = o.items.reduce((s,i)=>s+i.qty,0);
+  const subject = `New order ${o.id}: ${n} ${n===1?'piece':'pieces'}, ${money(o.total)}${isPaid(o)?'':' (collect on delivery)'}`;
+  const html = emailShell(`${c.name} in ${c.city} ordered ${o.items.map(i=>i.title).join(', ')}.`, `
+    ${eH1('New order to pack')}
+    ${eP(`<strong>${o.id}</strong> from ${esc(c.name)} in ${esc(c.city)}. Please dispatch within 5 working days.`)}
+    ${c.gift ? eBox(`<strong style="color:${EC.ink}">This is a gift.</strong> Leave prices off the packing slip.`) : ''}
+    ${!isPaid(o) ? eBox(`<strong>Pay on delivery.</strong> Call ${esc(c.name)} on +91 ${esc(c.phone)} to confirm before packing. The courier collects ${money(o.total)}.`) : ''}
+    ${eH2('Pieces')}
+    ${eTable(orderMoneyRows(o))}
+    ${eH2('Ship to')}
+    ${eBox(`${esc(c.name)}<br>${mailAddress(c).map(esc).join('<br>')}<br>+91 ${esc(c.phone)}<br>${esc(c.email)}`)}
+    ${c.notes ? `${eH2('Note from the buyer')}${eBox(esc(c.notes))}` : ''}
+    ${eH2('Payment')}
+    ${eP(`${esc(o.pay)}${o.payment?.ref?`, ${esc(o.payment.ref)}`:''}. <strong>${isPaid(o)?'Paid':'Not paid yet'}</strong>.`)}
+    ${eP('Remember to include the signed certificate of authenticity. Mark the order as packed and shipped in the seller studio.', true)}
+    `);
+  const text = [
+    `New order ${o.id} from ${c.name} in ${c.city}. Dispatch within 5 working days.`,
+    ...(c.gift ? ['GIFT: leave prices off the packing slip.'] : []),
+    ...(!isPaid(o) ? [`PAY ON DELIVERY: call +91 ${c.phone} to confirm first. Courier collects ${money(o.total)}.`] : []), '',
+    ...o.items.map(i=>`- ${i.title}, ${i.maker}${i.qty>1?` x ${i.qty}`:''}: ${money(i.price*i.qty)}`),
+    `Total: ${money(o.total)}`, '',
+    'SHIP TO', c.name, ...mailAddress(c), `+91 ${c.phone}`, c.email, '',
+    ...(c.notes ? [`Buyer's note: ${c.notes}`, ''] : []),
+    `Payment: ${o.pay}${o.payment?.ref?`, ${o.payment.ref}`:''}. ${isPaid(o)?'Paid':'Not paid yet'}.`
+  ].join('\n');
+  return {subject, html, text};
+}
+
+function shippedEmail(o){
+  const c = o.customer;
+  const subject = `Your Two Hands order ${o.id} is on its way`;
+  const html = emailShell(`Good news, ${mailFirstName(o)}. Your order has left the maker's studio.`, `
+    ${eH1(`It's on its way, ${esc(mailFirstName(o))}.`)}
+    ${eP(`Your order <strong>${o.id}</strong> has left the maker's studio, wrapped by hand with its signed certificate of authenticity. Delivery usually takes 3 to 7 days, and the courier will call +91 ${esc(c.phone)} before arriving.`)}
+    ${!isPaid(o) ? eBox(`<strong>Pay on delivery:</strong> please keep ${money(o.total)} ready in cash, or pay by UPI to the courier.`) : ''}
+    ${eH2('In the parcel')}
+    ${eTable(o.items.map(i=>eRow(`${esc(i.title)}<br><span style="color:${EC.muted};font-size:13px">${esc(i.maker)}</span>`, i.qty>1?`× ${i.qty}`:'')).join(''))}
+    ${eH2('Delivering to')}
+    ${eBox(`${esc(c.name)}<br>${mailAddress(c).map(esc).join('<br>')}`)}
+    ${eP('Your 14-day return window starts on the day it arrives.', true)}
+    `);
+  const text = [`It's on its way, ${mailFirstName(o)}.`, '', `Your order ${o.id} has left the maker's studio. Delivery usually takes 3 to 7 days, and the courier will call +91 ${c.phone} before arriving.`,
+    ...(!isPaid(o) ? ['', `Pay on delivery: please keep ${money(o.total)} ready in cash, or pay by UPI to the courier.`] : []), '',
+    ...o.items.map(i=>`- ${i.title}, ${i.maker}${i.qty>1?` x ${i.qty}`:''}`), '', 'DELIVERING TO', c.name, ...mailAddress(c)].join('\n');
+  return {subject, html, text};
+}
+function queueMail(mail){
+  mail.id = 'm'+uid(); mail.status = 'Sending'; mail.created = Date.now();
+  S.outbox.unshift(mail); S.outbox = S.outbox.slice(0, OUTBOX_LIMIT); save();
+  sendEmail(mail);
+}
+function queueOrderEmails(o){
+  const mails = [{...buyerEmail(o), kind:'Receipt', to:o.customer.email}];
+  if(S.settings.sellerEmail) mails.push({...sellerEmail(o), kind:'New order alert', to:S.settings.sellerEmail, replyTo:o.customer.email});
+  mails.forEach(m=>{ m.id = 'm'+uid(); m.orderId = o.id; m.status = 'Sending'; m.created = Date.now(); });
+  S.outbox.unshift(...mails);
+  S.outbox = S.outbox.slice(0, OUTBOX_LIMIT);
+  save();
+  mails.forEach(sendEmail);
+}
+async function sendEmail(mail){
+  mail.status = 'Sending'; mail.error = '';
+  onMailUpdate(mail);
+  try{
+    const r = await fetch('/api/send-email', {method:'POST', headers:{'Content-Type':'application/json','X-TwoHands':'1'},
+      body: JSON.stringify({to:mail.to, subject:mail.subject, html:mail.html, text:mail.text, replyTo:mail.replyTo||''})});
+    const j = await r.json().catch(()=>({}));
+    if(r.ok && j.ok){ mail.status = 'Sent'; mail.sentAt = Date.now(); }
+    else { mail.status = 'Not sent'; mail.error = j.error || `The email server answered with error ${r.status}.`; }
+  }catch{
+    mail.status = 'Not sent';
+    mail.error = "The shop's email server isn't running. Open the shop at http://localhost:8765 through serve.ps1.";
+  }
+  // the outbox entry may be a stale copy if the state was reloaded; update the stored one
+  const stored = S.outbox.find(m=>m.id===mail.id); if(stored && stored!==mail) Object.assign(stored, mail);
+  save(); onMailUpdate(mail);
+}
+async function mailStatus(){
+  try{ const r = await fetch('/api/email-status', {headers:{'X-TwoHands':'1'}}); if(!r.ok) throw 0; return {...await r.json(), server:true}; }
+  catch{ return {configured:false, server:false}; }
+}
+function receiptStatusText(o){
+  const m = S.outbox.find(m=>m.orderId===o.id && m.kind==='Receipt');
+  const to = esc(o.customer.email);
+  if(!m || m.status==='Sending') return `Emailing your receipt to ${to}…`;
+  if(m.status==='Sent') return `We've emailed your receipt to ${to}.`;
+  return `We couldn't email your receipt to ${to} just now. Your order is confirmed, and this page has all its details.`;
+}
+function onMailUpdate(mail){
+  if(location.hash === '#/order/' + mail.orderId && mail.kind==='Receipt'){ const el = $('#receiptStatus'); const o = S.orders.find(x=>x.id===mail.orderId); if(el && o) el.innerHTML = receiptStatusText(o); }
+  if(location.hash === '#/studio/emails'){
+    renderOutboxTable();
+    const tab = document.querySelector('.tabs a[href="#/studio/emails"]'), n = S.outbox.filter(m=>m.status==='Not sent').length;
+    if(tab) tab.textContent = n ? `Emails (${n} not sent)` : 'Emails';
+  }
+}
+
+/* ---------- seller studio ---------- */
+function studioHead(tab){
+  const revenue = S.orders.reduce((n,o)=>n+o.subtotal,0);
+  const open = S.orders.filter(o=>o.status!=='Shipped').length;
+  return `
+  <div class="studio-head"><div><h1>Seller studio</h1><p class="note" style="margin-top:8px">Manage your listings and send out orders.</p></div>
+    <a class="btn" href="#/studio/edit/new">List a piece</a></div>
+  <div class="stats">
+    <div><strong>${money(revenue)}</strong>Sales to date</div>
+    <div><strong>${S.orders.length}</strong>Orders</div>
+    <div><strong>${open}</strong>To ship</div>
+    <div><strong>${S.pieces.filter(p=>p.stock>0).length}</strong>Pieces for sale</div>
+    <div><strong>${S.subscribers.length}</strong>Email sign-ups</div>
+  </div>
+  <nav class="tabs" aria-label="Studio">
+    <a href="#/studio" ${tab==='listings'?'aria-current="page"':''}>Listings (${S.pieces.length})</a>
+    <a href="#/studio/orders" ${tab==='orders'?'aria-current="page"':''}>Orders (${S.orders.length})</a>
+    <a href="#/studio/emails" ${tab==='emails'?'aria-current="page"':''}>Emails${S.outbox.some(m=>m.status==='Not sent')?` (${S.outbox.filter(m=>m.status==='Not sent').length} not sent)`:''}</a>
+  </nav>`;
+}
+function viewListings(){
+  return studioHead('listings') + `
+  <div class="scroll-x"><table>
+    <thead><tr><th><span class="sr">Image</span></th><th>Piece</th><th>Medium</th><th class="num">Price</th><th>Stock</th><th><span class="sr">Actions</span></th></tr></thead>
+    <tbody>${S.pieces.slice().sort((a,b)=>b.created-a.created).map(p=>`
+      <tr><td><div class="thumb">${art(p)}</div></td>
+        <td><a href="#/piece/${p.id}">${esc(p.title)}</a><br><span class="note">${esc(p.maker)}</span></td>
+        <td>${esc(p.medium)}</td>
+        <td class="num">${money(p.price)}</td>
+        <td><span class="pill ${p.stock<=0?'out':''}">${p.stock<=0?'Sold out':p.stock+(p.edition?` of ${p.edition}`:'')+' left'}</span></td>
+        <td><div class="actions"><a class="btn ghost small" href="#/studio/edit/${p.id}">Edit</a><button class="btn danger small" data-action="delete" data-id="${p.id}">Delete</button></div></td>
+      </tr>`).join('')}
+    </tbody></table></div>
+  <p class="note" style="margin-top:28px">Everything is saved in this browser. <button class="linkbtn" data-action="reset">Restore the demo shop</button></p>`;
+}
+function viewOrders(){
+  if(!S.orders.length) return studioHead('orders') + `<div class="empty"><h2>No orders yet</h2><p>When someone buys a piece, it appears here for you to pack and ship.</p><a class="btn ghost" href="#/">View the shop as a buyer</a></div>`;
+  return studioHead('orders') + `
+  <div class="scroll-x"><table>
+    <thead><tr><th>Order</th><th>Buyer</th><th>Pieces</th><th class="num">Total</th><th>Status</th></tr></thead>
+    <tbody>${S.orders.map(o=>`
+      <tr><td><strong>${o.id}</strong><br><span class="note">${new Date(o.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></td>
+        <td>${esc(o.customer.name)}<br><span class="note">${esc(o.customer.city)}, ${esc(o.customer.state)} ${esc(o.customer.pin)}<br>+91 ${esc(o.customer.phone)}</span>${o.customer.gift?`<br><span class="pill out">Gift: hide prices</span>`:''}${o.customer.notes?`<br><span class="note">Note: ${esc(o.customer.notes)}</span>`:''}<br><span class="pill ${o.payment?.status==='Paid'?'':'out'}">${o.payment?.status==='Paid'?'Paid':'Collect on delivery'}</span> <span class="note">${esc(o.pay)}${o.payment?.ref?`, ${esc(o.payment.ref)}`:''}</span></td>
+        <td class="order-items">${o.items.map(i=>esc(i.title)+(i.qty>1?` × ${i.qty}`:'')).join('<br>')}</td>
+        <td class="num">${money(o.total)}</td>
+        <td><label class="sr" for="st-${o.id}">Status for ${o.id}</label><select class="status" id="st-${o.id}" data-order="${o.id}">${['New','Packed','Shipped'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+function viewEmails(){
+  return studioHead('emails') + `
+  <div class="mail-setup" id="mailSetup" aria-live="polite"><p class="note">Checking the email setup…</p></div>
+  <form id="mailSettings" class="mail-settings" novalidate>
+    <div class="field"><label for="sellerEmail">Send new-order alerts to</label>
+      <div class="inline"><input id="sellerEmail" type="email" value="${esc(S.settings.sellerEmail)}" placeholder="orders@yourshop.in" autocomplete="email"><button class="btn small" type="submit">Save</button></div>
+      <span class="err" id="sellerEmail-err"></span>
+      <span class="note">Every order also emails a receipt to the buyer. Leave this blank to skip the seller alert.</span></div>
+  </form>
+  <h2 style="font-size:28px;margin:40px 0 16px">Sent and unsent emails</h2>
+  <div id="outbox"></div>`;
+}
+function renderOutboxTable(){
+  const el = $('#outbox'); if(!el) return;
+  if(!S.outbox.length){ el.innerHTML = `<div class="empty" style="padding:40px 0"><h2>No emails yet</h2><p>Each order sends a receipt to the buyer${S.settings.sellerEmail?' and an alert to you':''}. They appear here.</p></div>`; return; }
+  const when = t => new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  el.innerHTML = `<div class="scroll-x"><table>
+    <thead><tr><th>When</th><th>Email</th><th>To</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+    <tbody>${S.outbox.map(m=>`<tr>
+      <td class="note">${when(m.sentAt||m.created)}</td>
+      <td><strong>${esc(m.kind)}</strong>${m.orderId?`, ${esc(m.orderId)}`:''}<br><span class="note">${esc(m.subject)}</span></td>
+      <td>${esc(m.to)}</td>
+      <td><span class="pill ${m.status==='Sent'?'ok':m.status==='Not sent'?'out':''}">${m.status}</span>${m.error?`<br><span class="note">${esc(m.error)}</span>`:''}</td>
+      <td><div class="actions"><button class="btn ghost small" data-action="preview-mail" data-id="${m.id}">Preview</button>${m.status!=='Sending'?`<button class="btn ghost small" data-action="resend-mail" data-id="${m.id}">${m.status==='Sent'?'Send again':'Retry'}</button>`:''}</div></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+async function renderMailSetup(){
+  const el = $('#mailSetup'); if(!el) return;
+  const s = await mailStatus();
+  if(!$('#mailSetup')) return;
+  if(s.configured){
+    el.className = 'mail-setup ok';
+    el.innerHTML = `<p><strong>Email is set up.</strong> Order emails are sent from ${esc(s.from)}.</p>
+      <button class="btn ghost small" data-action="test-mail" ${S.settings.sellerEmail?'':'disabled title="Add an alert address first"'}>Send a test email${S.settings.sellerEmail?` to ${esc(S.settings.sellerEmail)}`:''}</button>`;
+  } else if(s.server){
+    el.className = 'mail-setup warn';
+    el.innerHTML = `<p><strong>Email isn't set up yet,</strong> so order emails are saved below but not sent.</p>
+      <p class="note">To turn it on, copy <code>handmade-shop\\smtp.example.json</code> to <code>smtp.json</code> in the same folder and fill in your mail account's SMTP details. For Gmail, use an app password, not your normal password. Then press Retry on any unsent email.</p>`;
+  } else {
+    el.className = 'mail-setup warn';
+    el.innerHTML = `<p><strong>The shop's email server isn't running,</strong> so emails can't be sent.</p>
+      <p class="note">Open the shop at http://localhost:8765 by running <code>handmade-shop\\serve.ps1</code>, rather than opening the HTML file directly.</p>`;
+  }
+}
+function previewMail(id){
+  const m = S.outbox.find(x=>x.id===id); if(!m) return;
+  const d = $('#viewer');
+  d.innerHTML = `<button class="close" data-action="close-viewer">Close</button>
+    <div class="mail-preview"><div class="mail-meta"><div><span>To</span> ${esc(m.to)}</div><div><span>Subject</span> ${esc(m.subject)}</div></div>
+    <iframe sandbox title="Email preview" srcdoc="${esc(m.html)}"></iframe></div>`;
+  d.showModal();
+}
+async function sendTestMail(){
+  const mail = {id:'m'+uid(), kind:'Test', orderId:'', to:S.settings.sellerEmail, created:Date.now(),
+    subject:'Two Hands test email', text:'Email from your shop is working. Order receipts and new-order alerts will arrive like this.',
+    html: emailShell('Email from your shop is working.', `${eH1('Email is working.')}${eP('Order receipts and new-order alerts from your shop will arrive like this one.')}`)};
+  S.outbox.unshift(mail); save(); renderOutboxTable();
+  await sendEmail(mail);
+  toast(mail.status==='Sent' ? `Test email sent to ${mail.to}` : 'The test email wasn\'t sent. See the details below.');
+}
+
+let draftPhoto; // undefined = unchanged, null = removed, string = new upload
+function viewEditor(id){
+  const isNew = id==='new';
+  const p = isNew ? {title:'',maker:'',medium:'Painting',w:30,h:40,d:0,materials:'',price:'',stock:1,edition:'',story:'',photo:null,id:'preview',year:new Date().getFullYear()} : piece(id);
+  if(!p) return `<div class="empty"><h2>That listing no longer exists</h2><a class="btn ghost" href="#/studio">Back to the studio</a></div>`;
+  draftPhoto = undefined;
+  const f = (k,label,cls='',type='text',extra='') => `<div class="field ${cls}"><label for="${k}">${label}</label><input id="${k}" name="${k}" type="${type}" value="${esc(p[k] ?? '')}" ${extra}><span class="err" id="${k}-err"></span></div>`;
+  return `
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/studio">Seller studio</a><span aria-hidden="true">/</span><span>${isNew?'New listing':esc(p.title)}</span></nav>
+  <h1 class="page-title" style="margin-top:0">${isNew?'List a piece':'Edit listing'}</h1>
+  <form id="editForm" class="editor" data-id="${isNew?'':p.id}" novalidate>
+    <div>
+      <fieldset><legend>About the piece</legend><div class="fields">
+        ${f('title','Title')}
+        ${f('maker','Maker','half')}
+        <div class="field half"><label for="medium">Medium</label><select id="medium" name="medium">${MEDIUMS.map(m=>`<option ${p.medium===m?'selected':''}>${m}</option>`).join('')}</select></div>
+        ${f('materials','Materials and technique','','text','placeholder="e.g. Stoneware, wood-ash glaze"')}
+        <div class="field"><label for="story">Story</label><textarea id="story" name="story" placeholder="How it was made, and anything a buyer should know">${esc(p.story)}</textarea></div>
+      </div></fieldset>
+      <fieldset><legend>Size in centimetres</legend><div class="fields">
+        ${f('w','Width','third','number','min="0.1" step="0.1"')}
+        ${f('h','Height','third','number','min="0.1" step="0.1"')}
+        ${f('d','Depth','third','number','min="0" step="0.1"')}
+      </div></fieldset>
+      <fieldset><legend>Price and stock</legend><div class="fields">
+        ${f('price','Price in ₹, including GST','third','number','min="1" step="1"')}
+        ${f('stock','Available now','third','number','min="0" step="1"')}
+        ${f('edition','Edition size (prints)','third','number','min="1" step="1" placeholder="Blank if unique"')}
+        ${f('year','Year made','third','number','min="1900" max="2100" step="1"')}
+      </div></fieldset>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="submit">${isNew?'Publish piece':'Save changes'}</button><a class="btn ghost" href="#/studio">Cancel</a></div>
+    </div>
+    <div class="photo-drop sticky">
+      <div class="preview" id="photoPreview">${art(p)}</div>
+      <label class="btn ghost small" for="photo" style="cursor:pointer">${p.photo?'Replace photo':'Upload a photo'}</label>
+      <input id="photo" type="file" accept="image/*" class="sr">
+      ${p.photo?'<p style="margin-top:10px"><button type="button" class="linkbtn" data-action="remove-photo">Remove photo</button></p>':''}
+      <p class="note">Shoot in daylight against a plain wall. Without a photo, the shop shows a drawn placeholder. Photos are resized to 1600px.</p>
+    </div>
+  </form>`;
+}
+function readPhoto(file){
+  return new Promise((res,rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1600, s = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+function saveEditor(form){
+  const v = Object.fromEntries(new FormData(form).entries());
+  const errs = {};
+  if(!v.title.trim()) errs.title='Give the piece a title.';
+  if(!v.maker.trim()) errs.maker='Enter the maker’s name.';
+  if(!(+v.w>0)) errs.w='Enter a width above 0.';
+  if(!(+v.h>0)) errs.h='Enter a height above 0.';
+  if(v.d!=='' && +v.d<0) errs.d='Depth can’t be negative.';
+  if(!(+v.price>=1)) errs.price='Enter a price of at least ₹1.';
+  if(!(Number.isInteger(+v.stock) && +v.stock>=0)) errs.stock='Enter a whole number, 0 or more.';
+  if(v.edition!=='' && !(Number.isInteger(+v.edition) && +v.edition>=1)) errs.edition='Enter a whole number, or leave blank.';
+  else if(v.edition!=='' && +v.stock > +v.edition) errs.stock='Can’t be more than the edition size.';
+  if(v.year!=='' && !(Number.isInteger(+v.year) && +v.year>=1900 && +v.year<=2100)) errs.year='Enter a four-digit year.';
+  if(!showErrors(form, errs)) return;
+  const data = {title:v.title.trim(),maker:v.maker.trim(),medium:v.medium,materials:v.materials.trim(),story:v.story.trim(),
+    w:+v.w,h:+v.h,d:+v.d||0,price:+v.price,stock:+v.stock,edition:v.edition===''?null:+v.edition,year:v.year===''?null:+v.year};
+  const id = form.dataset.id, backup = JSON.stringify(S);
+  if(id){ const p = piece(id); Object.assign(p,data); if(draftPhoto!==undefined) p.photo = draftPhoto; }
+  else S.pieces.push({...data,id:'p'+uid(),photo:draftPhoto||null,created:Date.now()});
+  if(!save()){ S = JSON.parse(backup); return; }
+  toast(id ? 'Changes saved' : 'Piece published');
+  location.hash = '#/studio';
+}
+function currentDraft(form){ const v = Object.fromEntries(new FormData(form).entries()); return {id: form.dataset.id||'preview', title:v.title||'Untitled', maker:v.maker, medium:v.medium, w:+v.w||30, h:+v.h||40, d:+v.d||0, edition:+v.edition||null}; }
+
+/* ---------- router ---------- */
+function render(){
+  const [a,b,c] = location.hash.replace(/^#\/?/,'').split('/');
+  let html, nav='shop', title='Two Hands — original handmade work from independent makers';
+  if(a==='piece'){ html = viewPiece(b); const p = piece(b); if(p) title = `${p.title} by ${p.maker} — Two Hands`; }
+  else if(a==='checkout'){ html = viewCheckout(); nav=''; title='Check out — Two Hands'; }
+  else if(a==='order'){ html = viewOrder(b); nav=''; title='Thank you — Two Hands'; }
+  else if(a==='saved'){ html = viewSaved(); nav='saved'; title='Saved — Two Hands'; }
+  else if(a==='makers'){ html = viewMakers(); nav='makers'; title='The makers — Two Hands'; }
+  else if(a==='maker'){ html = viewMaker(b); nav='makers'; const n = makerBySlug(b); if(n) title = `${n} — Two Hands`; }
+  else if(a==='studio'){ nav='studio'; title='Seller studio — Two Hands'; html = b==='orders' ? viewOrders() : b==='emails' ? viewEmails() : b==='edit' ? viewEditor(c) : viewListings(); }
+  else html = viewShop();
+  document.title = title;
+  $('#app').innerHTML = html;
+  document.querySelectorAll('[data-nav]').forEach(n=>{ if(n.dataset.nav===nav) n.setAttribute('aria-current','page'); else n.removeAttribute('aria-current'); });
+  if(!a) renderGrid();
+  if(a==='checkout') updatePayUI();
+  if(a==='studio' && b==='emails'){ renderOutboxTable(); renderMailSetup(); }
+}
+const routeKey = () => location.hash.split('/').slice(0,2).join('/');
+let lastRoute = null;
+window.addEventListener('hashchange', () => {
+  if(location.hash==='#collection'){ return; }
+  closeBag(); render();
+  if(routeKey()!==lastRoute){ window.scrollTo({top:0,behavior:'instant'}); $('#app').focus({preventScroll:true}); }
+  lastRoute = routeKey();
+});
+window.addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-action]'); if(!t) return;
+  const {action,id} = t.dataset;
+  switch(action){
+    case 'open-bag': openBag(); break;
+    case 'close-bag': closeBag(); break;
+    case 'to-collection': e.preventDefault(); $('#collection')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); break;
+    case 'add': addToBag(id); if(location.hash.startsWith('#/piece')) render(); break;
+    case 'save': toggleSaved(id); t.setAttribute('aria-pressed', isSaved(id)); t.setAttribute('aria-label', isSaved(id)?'Remove from Saved':'Save this piece'); if(location.hash==='#/saved') render(); break;
+    case 'zoom': openViewer(id); break;
+    case 'close-viewer': $('#viewer').close(); break;
+    case 'paytab': PAY.method = t.dataset.m; updatePayUI(); break;
+    case 'preview-mail': previewMail(id); break;
+    case 'resend-mail': { const m = S.outbox.find(x=>x.id===id); if(m) sendEmail(m).then(()=>toast(m.status==='Sent' ? `Sent to ${m.to}` : 'Not sent. See the details in the list.')); break; }
+    case 'test-mail': sendTestMail(); break;
+    case 'verify-upi': {
+      const val = $('#upi').value.trim(), ok = $('#upi-ok'), err = $('#upi-err');
+      if(UPI_RE.test(val)){ err.textContent=''; $('#upi').closest('.field').classList.remove('invalid'); ok.textContent = `${val} looks right. Your bank shows the account holder's name when you approve.`; }
+      else { ok.textContent=''; err.textContent = 'Enter a UPI ID like yourname@okaxis.'; $('#upi').closest('.field').classList.add('invalid'); }
+      break; }
+    case 'forget-card': e.preventDefault(); S.savedCards = S.savedCards.filter(c=>c.id!==id); save(); render(); toast('Card removed'); break;
+    case 'pf-approve': processing('Payment received. Confirming your order…', paySucceeded, 900); break;
+    case 'pf-decline': payFailed(flow.pay.flow==='bank' ? 'Your bank declined the payment.' : 'The payment was declined in your app.'); break;
+    case 'pf-retry': flow.tries = 0; runFlow(); break;
+    case 'pf-cancel': cancelPayment(); break;
+    case 'pf-close-checkout': $('#payflow').close(); render(); break;
+    case 'pf-resend': toast('A new OTP has been sent.'); otpStep(); break;
+    case 'qty': { const l = S.bag.find(l=>l.id===id); setQty(id, l.qty + +t.dataset.d); break; }
+    case 'remove': setQty(id,0); if(location.hash.startsWith('#/piece')||location.hash==='#/checkout') render(); break;
+    case 'medium': F.medium = t.dataset.m; document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.m===F.medium)); renderGrid(); break;
+    case 'clear-filters': F.q=''; F.medium='All'; F.hideSold=false; render(); $('#collection')?.scrollIntoView(); break;
+    case 'delete': { const p = piece(id); if(confirm(`Delete "${p.title}"? This can't be undone.`)){ S.pieces = S.pieces.filter(x=>x.id!==id); S.bag = S.bag.filter(l=>l.id!==id); S.saved = S.saved.filter(x=>x!==id); save(); renderBag(); render(); toast('Piece deleted'); } break; }
+    case 'reset': if(confirm('Restore the demo shop? Listings, orders and saved pieces in this browser will be replaced.')){ S = seedState(); save(); renderBag(); render(); toast('Demo shop restored'); } break;
+    case 'remove-photo': { draftPhoto = null; $('#photoPreview').innerHTML = art(currentDraft($('#editForm'))); t.closest('p').remove(); break; }
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id==='q'){ F.q = t.value; renderGrid(); }
+  else if(t.id==='card'){
+    const atEnd = t.selectionStart === t.value.length;
+    t.value = formatCard(t.value);
+    if(atEnd) t.selectionStart = t.selectionEnd = t.value.length;
+    const b = cardBrand(t.value);
+    $('#cardBrand').textContent = b ? b.name : '';
+    $('#cvc').maxLength = b ? b.cvv : 4;
+  }
+  else if(t.id==='exp' && e.inputType!=='deleteContentBackward'){
+    const d = t.value.replace(/\D/g,'').slice(0,4);
+    t.value = d.length>2 ? d.slice(0,2)+'/'+d.slice(2) : d.length===2 ? d+'/' : d;
+  }
+  else if(['otp','cvc','scvv','pin'].includes(t.id)){ t.value = t.value.replace(/\D/g,''); }
+});
+$('#payflow').addEventListener('cancel', e => { e.preventDefault(); if(flow) cancelPayment(); else $('#payflow').close(); });
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if(t.id==='hideSold'){ F.hideSold = t.checked; renderGrid(); }
+  else if(t.id==='scale'){ F.scale = t.checked; renderGrid(); }
+  else if(t.id==='sort'){ F.sort = t.value; renderGrid(); }
+  else if(t.name==='bank'){ $('#otherbank').value=''; updatePayUI(); }
+  else if(t.id==='otherbank'){ t.form.querySelectorAll('[name=bank]').forEach(r=>r.checked=false); updatePayUI(); }
+  else if(t.closest?.('#checkoutForm .pay')){ updatePayUI(); }
+  else if(t.matches('.status')){
+    const o = S.orders.find(o=>o.id===t.dataset.order); o.status = t.value;
+    let msg = `${o.id} marked ${t.value.toLowerCase()}`;
+    if(t.value==='Shipped' && !o.shippedEmailQueued){ // once per order, even if the status is changed back and forth
+      o.shippedEmailQueued = true;
+      queueMail({...shippedEmail(o), kind:'Shipped', orderId:o.id, to:o.customer.email});
+      msg += `. Emailing ${o.customer.email}`;
+    }
+    save(); render(); toast(msg);
+  }
+  else if(t.id==='photo' && t.files[0]){
+    try{ draftPhoto = await readPhoto(t.files[0]); $('#photoPreview').innerHTML = `<img src="${draftPhoto}" alt="Preview of the uploaded photo">`; }
+    catch{ toast('That file couldn’t be read as an image. Try a JPG or PNG.'); }
+  }
+  else if(t.form?.id==='editForm' && ['medium','w','h','title'].includes(t.id)){
+    const hasPhoto = draftPhoto ? true : draftPhoto===null ? false : !!piece(t.form.dataset.id)?.photo;
+    if(!hasPhoto) $('#photoPreview').innerHTML = art(currentDraft(t.form));
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if(f.id==='checkoutForm'){
+    // ignore a second click while the first is still being handled, or after the bag was emptied by it
+    if(flow || !bagLines().length) return;
+    const r = validateCheckout(f); if(!r || stockProblem()) return;
+    if(r.pay.flow==='cod') placeOrder(r.v, {...r.pay, status:'To collect'});
+    else startPayment(r.v, r.pay, totals().total);
+  }
+  else if(f.id==='mailSettings'){
+    const v = $('#sellerEmail').value.trim();
+    if(v && !/^\S+@\S+\.\S+$/.test(v)){ showErrors(f, {sellerEmail:'Enter an email address like orders@yourshop.in.'}); return; }
+    showErrors(f, {});
+    S.settings.sellerEmail = v; save(); renderMailSetup();
+    toast(v ? `New-order alerts will go to ${v}` : 'New-order alerts turned off');
+  }
+  else if(f.id==='otpForm'){
+    const code = $('#otp').value.trim();
+    if(code==='123456') processing('Payment approved. Confirming your order…', paySucceeded, 900);
+    else if(++flow.tries >= 3) payFailed('The OTP was entered incorrectly 3 times.');
+    else otpStep(`That code isn't right. ${3-flow.tries} ${3-flow.tries===1?'try':'tries'} left.`);
+  }
+  else if(f.id==='bankForm'){
+    if(!$('#bankUser').value.trim() || !$('#bankPass').value){ $('#bankErr').textContent = 'Enter a Customer ID and password. For this demo, anything works.'; return; }
+    processing('Confirming with your bank…', paySucceeded);
+  }
+  else if(f.id==='editForm') saveEditor(f);
+  else if(f.id==='newsForm'){
+    const email = $('#newsEmail').value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(email)){ toast('Enter an email address like name@example.com.'); $('#newsEmail').focus(); return; }
+    if(!S.subscribers.includes(email)) S.subscribers.push(email);
+    save(); f.reset(); toast('Signed up. New work will reach you first.');
+  }
+});
+document.addEventListener('keydown', e => {
+  if(e.target.matches?.('.pay-tab') && ['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    e.preventDefault();
+    const tabs = [...document.querySelectorAll('.pay-tab')], i = tabs.indexOf(e.target);
+    const next = e.key==='Home' ? 0 : e.key==='End' ? tabs.length-1 : (i + (['ArrowDown','ArrowRight'].includes(e.key) ? 1 : -1) + tabs.length) % tabs.length;
+    PAY.method = tabs[next].dataset.m; updatePayUI(); tabs[next].focus();
+  }
+  if(e.key==='Escape' && document.body.classList.contains('bag-open')) closeBag();
+  if(e.key==='Tab' && document.body.classList.contains('bag-open')){ // keep focus inside the bag
+    const els = [...$('#bag').querySelectorAll('a,button,input')]; if(!els.length) return;
+    const first = els[0], last = els[els.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener('storage', e => { if(e.key===KEY){ S = load(); renderBag(); render(); } });
+
+renderBag(); render(); lastRoute = routeKey();
+})();
+</script>
+</body>
+</html>

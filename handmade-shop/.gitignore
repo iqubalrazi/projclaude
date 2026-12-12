@@ -1,0 +1,2 @@
+# SMTP credentials for order emails. Never commit this file.
+smtp.json
