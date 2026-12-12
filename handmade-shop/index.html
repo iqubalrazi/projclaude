@@ -1417,11 +1417,12 @@ async function sendEmail(mail){
     const r = await fetch('/api/send-email', {method:'POST', headers:{'Content-Type':'application/json','X-TwoHands':'1'},
       body: JSON.stringify({to:mail.to, subject:mail.subject, html:mail.html, text:mail.text, replyTo:mail.replyTo||''})});
     const j = await r.json().catch(()=>({}));
-    if(r.ok && j.ok){ mail.status = 'Sent'; mail.sentAt = Date.now(); }
-    else { mail.status = 'Not sent'; mail.error = j.error || `The email server answered with error ${r.status}.`; }
+    if(r.ok && j.ok){ mail.status = 'Sent'; mail.sentAt = Date.now(); mail.noServer = false; }
+    else if(r.status===404 || r.status===405){ throw new Error('no email server'); } // static hosting, e.g. GitHub Pages
+    else { mail.status = 'Not sent'; mail.noServer = false; mail.error = j.error || `The email server answered with error ${r.status}.`; }
   }catch{
-    mail.status = 'Not sent';
-    mail.error = "The shop's email server isn't running. Open the shop at http://localhost:8765 through serve.ps1.";
+    mail.status = 'Not sent'; mail.noServer = true;
+    mail.error = "This copy of the shop has no email server, so nothing was sent. Run serve.ps1 to send email.";
   }
   // the outbox entry may be a stale copy if the state was reloaded; update the stored one
   const stored = S.outbox.find(m=>m.id===mail.id); if(stored && stored!==mail) Object.assign(stored, mail);
@@ -1436,6 +1437,7 @@ function receiptStatusText(o){
   const to = esc(o.customer.email);
   if(!m || m.status==='Sending') return `Emailing your receipt to ${to}…`;
   if(m.status==='Sent') return `We've emailed your receipt to ${to}.`;
+  if(m.noServer) return `This demo shop doesn't send email, so no receipt went to ${to}. Your order is confirmed, and this page has all its details.`;
   return `We couldn't email your receipt to ${to} just now. Your order is confirmed, and this page has all its details.`;
 }
 function onMailUpdate(mail){
@@ -1536,8 +1538,8 @@ async function renderMailSetup(){
       <p class="note">To turn it on, copy <code>handmade-shop\\smtp.example.json</code> to <code>smtp.json</code> in the same folder and fill in your mail account's SMTP details. For Gmail, use an app password, not your normal password. Then press Retry on any unsent email.</p>`;
   } else {
     el.className = 'mail-setup warn';
-    el.innerHTML = `<p><strong>The shop's email server isn't running,</strong> so emails can't be sent.</p>
-      <p class="note">Open the shop at http://localhost:8765 by running <code>handmade-shop\\serve.ps1</code>, rather than opening the HTML file directly.</p>`;
+    el.innerHTML = `<p><strong>This copy of the shop has no email server,</strong> so emails are saved below but not sent.</p>
+      <p class="note">Sites on static hosting, like GitHub Pages, can't send email. To send order emails, run <code>handmade-shop\\serve.ps1</code> on a computer and open the shop at http://localhost:8765.</p>`;
   }
 }
 function previewMail(id){
